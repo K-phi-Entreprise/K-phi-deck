@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K-Φ — Start at the ledger</title>
+<title>K-φ — Start at the ledger</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06060e; --card:#0c0c1a; --gold:#c8a84e; --teal:#2dd4bf;
+  --bg:#06060e; --card:#0c0c1a; --gold:#E6FF00; --arb:230,255,0; --teal:#2dd4bf;
   --white:#eeeef0; --gray:#9aa4b4; --line:#1e1e33; --coral:#e0708a;
   --dim:#d3d8e2;
   --serif:'Playfair Display',Georgia,serif;
@@ -46,7 +46,7 @@ h2{font-size:40px;max-width:27ch}
         background:var(--gold);vertical-align:middle;margin-right:8px}
 .chrome .count{margin-left:auto}
 
-.mark{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1}
+.mark{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--gold)}
 .mark .phi{color:var(--gold)}
 
 /* 1 title */
@@ -65,6 +65,7 @@ h2{font-size:40px;max-width:27ch}
 #s1 .layers{gap:7px}
 #s1 .layer{grid-template-columns:1fr 168px;gap:14px;padding:11px 15px}
 #s1 .layer .name{font-family:var(--serif);font-weight:700;font-size:15px}
+#s1 .layer .name.mark{font-family:var(--sans)}
 #s1 .layer .note{font-size:11px;color:var(--gray);text-align:right;line-height:1.35}
 #s1 .layer.us{padding:15px}
 #s1 .layer.us .name{font-size:21px}
@@ -97,8 +98,8 @@ h2{font-size:40px;max-width:27ch}
 
 /* 2 band under the gap */
 .fill{display:grid;grid-template-columns:186px 1fr 1fr;gap:0;align-items:start;
-  border-top:1px solid rgba(200,168,78,.45);padding-top:16px;margin-top:16px}
-.fill .mk{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1}
+  border-top:1px solid rgba(var(--arb),.45);padding-top:16px;margin-top:16px}
+.fill .mk{font-family:var(--sans);font-weight:700;font-size:26px;line-height:1;color:var(--gold)}
 .fill .mk span{color:var(--gold)}
 .fill .mk em{display:block;font-family:var(--sans);font-style:normal;font-size:11px;
   color:var(--gray);margin-top:6px;letter-spacing:.04em}
@@ -116,7 +117,7 @@ h2{font-size:40px;max-width:27ch}
 .tok{display:block;text-align:center;padding:9px 6px;border-radius:20px;font-size:12.5px;
   border:1px solid;white-space:nowrap}
 .tok.keep{border-color:rgba(45,212,191,.5);color:#eef2f6;background:rgba(45,212,191,.10)}
-.tok.deg{border-color:rgba(224,180,76,.5);color:#eef2f6;background:rgba(200,168,78,.10)}
+.tok.deg{border-color:rgba(var(--arb),.5);color:#eef2f6;background:rgba(var(--arb),.10)}
 .tok.lost{border-color:rgba(154,164,180,.22);color:var(--gray);background:none;text-decoration:line-through}
 .conseq{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:auto;padding-top:22px;
   border-top:1px solid var(--line)}
@@ -143,14 +144,14 @@ h2{font-size:40px;max-width:27ch}
   13%{background-position:100% 0}
   100%{background-position:100% 0}}
 .aurora-mark{position:relative;display:inline-block;
-  background:linear-gradient(100deg,#c5b358 0%,#c5b358 28%,#36d6a0 40%,#8fe8d0 46%,#534ab7 53%,#e6007e 61%,#c5b358 72%,#c5b358 100%);
+  background:linear-gradient(100deg,#E6FF00 0%,#E6FF00 28%,#36d6a0 40%,#8fe8d0 46%,#534ab7 53%,#e6007e 61%,#E6FF00 72%,#E6FF00 100%);
   background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:auroraflow 10s cubic-bezier(.45,0,.35,1) infinite}
 .aurora-mark .phi{color:transparent}
-.aurora-mark::before{content:"K-Φ";position:absolute;left:0;top:0;filter:blur(15px);opacity:.45;
+.aurora-mark::before{content:"K-φ";position:absolute;left:0;top:0;filter:blur(15px);opacity:.45;
   background:inherit;background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
   color:transparent;animation:auroraflow 10s cubic-bezier(.45,0,.35,1) infinite;z-index:-1}
-#s1 .edge{background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(200,168,78,.07) 55%,transparent)}
+#s1 .edge{background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(var(--arb),.07) 55%,transparent)}
 
 /* 3 who is there, and from when */
 #s3 h2{font-size:34px;max-width:36ch}
@@ -163,13 +164,13 @@ h2{font-size:40px;max-width:27ch}
   background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(154,164,180,.13) calc(25% - 1px),rgba(154,164,180,.13) 25%)}
 .bar2{position:absolute;top:0;bottom:0;right:0;border-radius:4px;display:flex;align-items:center;
   padding:0 14px;font-size:12.5px;color:var(--dim);z-index:1}
-.bar2.gl{background:linear-gradient(90deg,rgba(200,168,78,.30),rgba(200,168,78,.16));
-  border:1px solid rgba(200,168,78,.55);color:#fff}
+.bar2.gl{background:linear-gradient(90deg,rgba(var(--arb),.30),rgba(var(--arb),.16));
+  border:1px solid rgba(var(--arb),.55);color:#fff}
 .bar2.xl{background:rgba(224,112,138,.12);border:1px dashed rgba(224,112,138,.65)}
 .bar2.tms{background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.45)}
-.bar2.fpa{background:rgba(200,168,78,.11);border:1px solid rgba(224,180,76,.45)}
-.bar2.kphi{background:linear-gradient(90deg,rgba(200,168,78,.30),rgba(45,212,191,.22));
-  border:1px solid rgba(200,168,78,.7);color:#fff}
+.bar2.fpa{background:rgba(var(--arb),.11);border:1px solid rgba(var(--arb),.45)}
+.bar2.kphi{background:linear-gradient(90deg,rgba(var(--arb),.30),rgba(45,212,191,.22));
+  border:1px solid rgba(var(--arb),.7);color:#fff}
 .bar2 em{font-style:normal;margin-left:auto;font-size:11.5px;color:var(--gray);padding-left:16px}
 .bar2.gl em,.bar2.kphi em{color:var(--dim)}
 .tick2{position:absolute;top:-7px;bottom:-7px;width:1px;background:rgba(154,164,180,.35);z-index:2}
@@ -181,7 +182,7 @@ h2{font-size:40px;max-width:27ch}
 .xaxis .cells div:first-child{padding-left:0}
 .growth{grid-column:2;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:6px}
 .sowhat{margin-top:22px;border-left:3px solid var(--gold);padding:13px 0 13px 18px;
-  background:linear-gradient(90deg,rgba(200,168,78,.11),transparent 72%);display:flex;gap:22px}
+  background:linear-gradient(90deg,rgba(var(--arb),.11),transparent 72%);display:flex;gap:22px}
 .sowhat .lb{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
   padding-top:3px;flex:none}
 .sowhat p{font-size:13.5px;color:var(--dim);line-height:1.5;max-width:100ch}
@@ -200,7 +201,7 @@ h2{font-size:40px;max-width:27ch}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px;flex:1}
 .half{border-radius:10px;padding:18px 20px 16px;display:flex;flex-direction:column}
 .half.no{border:1px dashed rgba(224,112,138,.55);background:rgba(224,112,138,.05)}
-.half.yes{border:1px solid rgba(200,168,78,.6);background:linear-gradient(150deg,rgba(200,168,78,.13),rgba(45,212,191,.07))}
+.half.yes{border:1px solid rgba(var(--arb),.6);background:linear-gradient(150deg,rgba(var(--arb),.13),rgba(45,212,191,.07))}
 .half .cap{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
 .half.no .cap{color:var(--coral)} .half.yes .cap{color:var(--gold)}
 .half h3{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2;margin-bottom:12px}
@@ -316,7 +317,7 @@ h2{font-size:40px;max-width:27ch}
   0%{top:96%;opacity:0;background:var(--teal)}
   12%{opacity:1}
   48%{background:var(--teal)}
-  62%{background:var(--gold);box-shadow:0 0 14px rgba(200,168,78,.9)}
+  62%{background:var(--gold);box-shadow:0 0 14px rgba(var(--arb),.9)}
   88%{opacity:1}
   100%{top:-2%;opacity:0;background:var(--gold)}}
 #s1 .layer{opacity:0}
@@ -348,8 +349,8 @@ tbody tr:last-child td{border-bottom:none}
 col.c-pl{width:31%} col.c-gl{width:37%}
 tbody td.grp{line-height:1.3;width:104px;vertical-align:middle;text-align:left;padding:8px 12px 8px 0;
   font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);line-height:1.4}
-tbody tr.gtop td{border-top:1px solid rgba(200,168,78,.32)}
-tbody tr.gtop td.grp{border-top:1px solid rgba(200,168,78,.32)}
+tbody tr.gtop td{border-top:1px solid rgba(var(--arb),.32)}
+tbody tr.gtop td.grp{border-top:1px solid rgba(var(--arb),.32)}
 tbody td.k{border-left:1px solid var(--line)}
 
 /* 5 horizon chart */
@@ -364,7 +365,7 @@ tbody td.k{border-left:1px solid var(--line)}
 .zh p{font-size:11.5px;color:var(--gray);line-height:1.4}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.28;transition:opacity .18s,box-shadow .18s}
 .dot.lit{opacity:1;box-shadow:0 0 0 4px rgba(45,212,191,.16)}
-.zh.b .dot.lit{box-shadow:0 0 0 4px rgba(200,168,78,.16)}
+.zh.b .dot.lit{box-shadow:0 0 0 4px rgba(var(--arb),.16)}
 .plot{display:grid;grid-template-columns:14fr 32fr 54fr;gap:10px;align-items:flex-end;flex:1;min-height:0}
 .zone{display:flex;align-items:flex-end;gap:4px;height:100%;
   border-top:1px dashed rgba(26,26,46,.9)}
@@ -372,7 +373,7 @@ tbody td.k{border-left:1px solid var(--line)}
 .bar{flex:1;min-width:5px;border-radius:2px 2px 0 0;background:var(--teal);
   transition:height .55s cubic-bezier(.4,0,.2,1),background .3s}
 .bar.gold{background:var(--gold)}
-.bar.flash{background:#7ff0dd} .bar.gold.flash{background:#f0d894}
+.bar.flash{background:#7ff0dd} .bar.gold.flash{background:#f4ff8a}
 .axis{position:relative;height:1px;background:var(--line);margin-top:12px}
 .axis .lab{position:absolute;top:9px;font-size:11px;color:var(--gray);white-space:nowrap}
 .axis .lab.mid{transform:translateX(-50%)} .axis .lab.end{transform:translateX(-100%)}
@@ -405,10 +406,10 @@ tbody td.k{border-left:1px solid var(--line)}
   padding:0 12px;font-size:11.5px;color:var(--gray);margin:0 4px;
   background:rgba(122,122,142,.13);border:1px solid rgba(122,122,142,.22)}
 .cov .seg.weak{background:none;border:1px dashed rgba(194,86,110,.5);color:var(--coral)}
-.cov .row.us{min-height:64px;background:linear-gradient(90deg,rgba(200,168,78,.10),rgba(45,212,191,.05));
-  border-top:1px solid rgba(200,168,78,.4);border-bottom:1px solid rgba(200,168,78,.4);margin:6px 0}
-.cov .row.us .seg{height:38px;background:linear-gradient(90deg,rgba(200,168,78,.30),rgba(45,212,191,.22));
-  border-color:rgba(200,168,78,.55);color:var(--white);font-size:12.5px}
+.cov .row.us{min-height:64px;background:linear-gradient(90deg,rgba(var(--arb),.10),rgba(45,212,191,.05));
+  border-top:1px solid rgba(var(--arb),.4);border-bottom:1px solid rgba(var(--arb),.4);margin:6px 0}
+.cov .row.us .seg{height:38px;background:linear-gradient(90deg,rgba(var(--arb),.30),rgba(45,212,191,.22));
+  border-color:rgba(var(--arb),.55);color:var(--white);font-size:12.5px}
 .cov .row.us .who b{font-family:var(--serif);font-weight:700;font-size:22px}
 .cov .kicker{font-size:14px;color:var(--dim);margin-top:22px;max-width:105ch;line-height:1.5}
 .cov .kicker b{color:var(--gold);font-weight:500}
@@ -433,8 +434,8 @@ tbody td.k{border-left:1px solid var(--line)}
 .layer .owner{font-size:12px;color:var(--gray)}
 .layer .name{font-family:var(--serif);font-size:20px;font-weight:700}
 .layer .note{font-size:13px;color:var(--gray);text-align:right;line-height:1.4}
-.layer.us{border-color:rgba(200,168,78,.5);
-  background:linear-gradient(90deg,rgba(200,168,78,.14),rgba(45,212,191,.06));padding:20px}
+.layer.us{border-color:rgba(var(--arb),.5);
+  background:linear-gradient(90deg,rgba(var(--arb),.14),rgba(45,212,191,.06));padding:20px}
 .layer.us .name{font-size:28px}
 .layer.us .note,.layer.us .owner{color:var(--dim)}
 .layer.ghost{border-style:dashed;background:none;opacity:.55}
@@ -464,21 +465,21 @@ tbody td.k{border-left:1px solid var(--line)}
 .ing{position:absolute;border-radius:6px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center}
 .ing b{font-family:var(--serif);font-weight:700;font-size:15px;display:block}
 .ing span{font-size:11px;color:var(--gray);line-height:1.35;margin-top:2px}
-.ing.gl{left:212px;top:0;width:330px;height:66px;border:1px solid rgba(200,168,78,.55);
-  background:linear-gradient(120deg,rgba(200,168,78,.18),rgba(45,212,191,.07))}
+.ing.gl{left:212px;top:0;width:330px;height:66px;border:1px solid rgba(var(--arb),.55);
+  background:linear-gradient(120deg,rgba(var(--arb),.18),rgba(45,212,191,.07))}
 .ing.gl b{font-size:19px}
 .ing.fx{left:566px;top:16px;width:118px;height:40px;border:1px solid var(--line);background:var(--card)}
 .ing.bd{left:708px;top:6px;width:208px;height:56px;border:1px dashed rgba(224,112,138,.6);background:rgba(224,112,138,.07)}
 .fsvg{position:absolute;left:0;top:78px;width:1128px;height:314px}
-.fsvg .body{fill:url(#fgrad);stroke:rgba(200,168,78,.75);stroke-width:1}
-.fsvg .lip{stroke:rgba(200,168,78,.9);stroke-width:2}
+.fsvg .body{fill:url(#fgrad);stroke:rgba(var(--arb),.75);stroke-width:1}
+.fsvg .lip{stroke:rgba(var(--arb),.9);stroke-width:2}
 .fsvg .drop{stroke:rgba(45,212,191,.55);stroke-width:1;stroke-dasharray:4 6;fill:none}
 .bub{fill:rgba(45,212,191,.7);animation:rise2 3.2s ease-in infinite}
-.bub.b2{animation-delay:1s;fill:rgba(200,168,78,.75)}
+.bub.b2{animation-delay:1s;fill:rgba(var(--arb),.75)}
 .bub.b3{animation-delay:2.1s}
 @keyframes rise2{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
 .cook{position:absolute;left:0;right:0;top:118px;text-align:center;pointer-events:none}
-.cook .m{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1}
+.cook .m{font-family:var(--sans);font-weight:700;font-size:44px;line-height:1;color:var(--gold)}
 .cook .m .phi{color:var(--gold)}
 .cook p{font-size:11.5px;color:var(--dim);margin-top:8px;letter-spacing:.02em}
 .outc{position:absolute;top:322px;width:300px;height:66px;border-radius:6px;padding:9px 14px;
@@ -519,22 +520,22 @@ tbody td.k{border-left:1px solid var(--line)}
 .wstep b{display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.25;margin-bottom:4px}
 .wstep span{font-size:11px;color:var(--gray);line-height:1.35}
 .wstep.auto{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.06)}
-.wstep:has(i.tc){border-color:rgba(200,168,78,.45);background:rgba(200,168,78,.07)}
+.wstep:has(i.tc){border-color:rgba(var(--arb),.45);background:rgba(var(--arb),.07)}
 .copilot{margin-top:12px;border:1px solid rgba(45,212,191,.35);border-radius:6px;padding:10px 16px;
   background:linear-gradient(90deg,rgba(45,212,191,.10),transparent 80%);display:flex;gap:18px;align-items:baseline;font-size:12.5px;color:var(--dim)}
 .copilot b{font-family:var(--serif);font-weight:700;font-size:14px;flex:none;color:var(--white)}
 .offer{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;
-  border:1px solid rgba(200,168,78,.5);border-radius:8px;padding:16px 20px;
-  background:linear-gradient(120deg,rgba(200,168,78,.14),rgba(45,212,191,.05))}
+  border:1px solid rgba(var(--arb),.5);border-radius:8px;padding:16px 20px;
+  background:linear-gradient(120deg,rgba(var(--arb),.14),rgba(45,212,191,.05))}
 .offer .big{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.1}
 .offer .big em{display:block;font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .offer .big small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--gray);margin-top:8px;font-weight:400}
 .calls{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}
-.call{border:1px solid rgba(200,168,78,.4);border-radius:6px;padding:11px 14px;background:rgba(6,6,14,.5)}
+.call{border:1px solid rgba(var(--arb),.4);border-radius:6px;padding:11px 14px;background:rgba(6,6,14,.5)}
 .call i{font-style:normal;font-size:11px;color:var(--gold);letter-spacing:.08em;display:block;margin-bottom:4px}
 .call b{font-family:var(--serif);font-weight:700;font-size:14.5px;display:block;line-height:1.25;margin-bottom:3px}
 .call span{font-size:11px;color:var(--gray);line-height:1.35}
-.calls .ar{text-align:center;color:rgba(200,168,78,.7);font-size:16px}
+.calls .ar{text-align:center;color:rgba(var(--arb),.7);font-size:16px}
 #s5v .wstep,#s5v .copilot,#s5v .offer{opacity:0}
 .slide.on .wstep{animation:fadein .45s ease both}
 .slide.on .wstep:nth-child(1){animation-delay:.1s}.slide.on .wstep:nth-child(2){animation-delay:.25s}
@@ -548,31 +549,31 @@ tbody td.k{border-left:1px solid var(--line)}
   font-family:'IBM Plex Sans','DM Sans',-apple-system,Helvetica,Arial,sans-serif}
 .slide.paper .eyebrow,.slide.paper .ttv .lab,.slide.paper .wstep i,.slide.paper .call i,
 .slide.paper .offer .big em,.slide.paper .chrome{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
-.slide.paper .eyebrow{color:#8a6d1f}
+.slide.paper .eyebrow{color:#0f1c3a}
 .slide.paper h2{font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:-.02em;color:#12131a}
 .slide.paper .ttv .lab{color:#5b6270;border-bottom:1px solid rgba(18,19,26,.18);padding-bottom:6px}
-.slide.paper .ttv .lab b{color:#8a6d1f;font-family:inherit;font-weight:500}
+.slide.paper .ttv .lab b{color:#0f1c3a;font-family:inherit;font-weight:500}
 .slide.paper .wstep{border:1px solid rgba(18,19,26,.18);background:#F4F3EE;border-radius:2px}
 .slide.paper .wstep::after{background:repeating-linear-gradient(90deg,rgba(18,19,26,.45) 0 4px,transparent 4px 8px)}
 .slide.paper .wstep.auto{border-color:rgba(18,19,26,.18);background:#F4F3EE}
 .slide.paper .wstep:has(i.tc){border-color:rgba(18,19,26,.18);background:#F4F3EE}
-.slide.paper .wstep i.tw{color:#0f8f7c} .slide.paper .wstep i.tc{color:#8a6d1f}
+.slide.paper .wstep i.tw{color:#0f8f7c} .slide.paper .wstep i.tc{color:#0f1c3a}
 .slide.paper .wstep b{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
 .slide.paper .wstep span{color:#5b6270}
 .slide.paper .copilot{border:1px solid rgba(18,19,26,.18);background:#F4F3EE;color:#3b414d;border-radius:2px}
 .slide.paper .copilot b{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
 .slide.paper .offer{border:1.5px solid #12131a;background:#F4F3EE;border-radius:2px}
 .slide.paper .offer .big{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
-.slide.paper .offer .big em{color:#8a6d1f}
+.slide.paper .offer .big em{color:#0f1c3a}
 .slide.paper .offer .big small{font-family:'IBM Plex Sans',sans-serif;color:#5b6270}
 .slide.paper .call{border:1px solid rgba(18,19,26,.25);background:#ECEBE4;border-radius:2px}
-.slide.paper .call i{color:#8a6d1f}
+.slide.paper .call i{color:#0f1c3a}
 .slide.paper .call b{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
 .slide.paper .call span{color:#5b6270}
 .slide.paper .calls .ar{color:#12131a}
 .slide.paper .chrome{color:#6b7280}
 .slide.paper .chrome .sections span.here{color:#12131a}
-.slide.paper .chrome .sections span.here::before{background:#8a6d1f}
+.slide.paper .chrome .sections span.here::before{background:#0f1c3a}
 .slide.paper .stamp{position:absolute;right:76px;top:58px;border:2px solid #b23a55;color:#b23a55;
   font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
   padding:8px 14px;transform:rotate(-6deg);border-radius:2px}
@@ -591,13 +592,13 @@ tbody td.k{border-left:1px solid var(--line)}
   font-family:'IBM Plex Sans','DM Sans',-apple-system,Helvetica,Arial,sans-serif}
 .sheet .lab{margin:0 0 10px;color:#5b6270;border-bottom:1px solid rgba(18,19,26,.18);padding-bottom:6px;
   font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
-.sheet .lab b{color:#8a6d1f;font-family:inherit;font-weight:500}
+.sheet .lab b{color:#0f1c3a;font-family:inherit;font-weight:500}
 .sheet .offer{border:1.5px solid #12131a;background:#F4F3EE;border-radius:2px;padding:14px 18px}
 .sheet .offer .big{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
-.sheet .offer .big em{color:#8a6d1f;font-family:'IBM Plex Mono',monospace}
+.sheet .offer .big em{color:#0f1c3a;font-family:'IBM Plex Mono',monospace}
 .sheet .offer .big small{font-family:'IBM Plex Sans',sans-serif;color:#5b6270}
 .sheet .call{border:1px solid rgba(18,19,26,.25);background:#ECEBE4;border-radius:2px}
-.sheet .call i{color:#8a6d1f;font-family:'IBM Plex Mono',monospace}
+.sheet .call i{color:#0f1c3a;font-family:'IBM Plex Mono',monospace}
 .sheet .call b{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:#12131a}
 .sheet .call span{color:#5b6270}
 .sheet .calls .ar{color:#12131a}
@@ -615,9 +616,9 @@ tbody td.k{border-left:1px solid var(--line)}
 /* ── side nav: dots + theme toggle ── */
 .nav{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:50;
   display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 7px;border-radius:18px;
-  background:rgba(12,12,26,.65);border:1px solid rgba(200,168,78,.14);backdrop-filter:blur(8px);
+  background:rgba(12,12,26,.65);border:1px solid rgba(var(--arb),.14);backdrop-filter:blur(8px);
   opacity:.45;transition:opacity .3s,background .3s}
-.nav:hover{opacity:1;background:rgba(12,12,26,.9);border-color:rgba(200,168,78,.3)}
+.nav:hover{opacity:1;background:rgba(12,12,26,.9);border-color:rgba(var(--arb),.3)}
 .nav .dot2{width:6px;height:6px;border-radius:50%;background:rgba(238,238,240,.28);cursor:pointer;transition:all .25s}
 .nav .dot2.active{background:var(--gold);transform:scale(1.5)}
 .nav .sep{width:14px;height:1px;background:rgba(238,238,240,.14);margin:3px 0}
@@ -627,9 +628,9 @@ tbody td.k{border-left:1px solid var(--line)}
 
 /* ── light mode ── */
 body.light-mode{
-  --bg:#F3F2EC; --card:#FFFFFF; --white:#12131a; --dim:#343a46; --gray:#5b6270;
-  --line:rgba(18,19,26,.14); --gold:#8a6d1f; --teal:#0f8f7c; --coral:#b23a55}
-body.light-mode #stage{background:var(--bg)}
+  --bg:#eff3fa; --card:rgba(255,255,255,.85); --white:#1a1a3a; --dim:#2a2a45; --gray:#4a5a6e;
+  --line:#d0d4e0; --gold:#0f1c3a; --arb:15,28,58; --teal:#1a8a5a; --coral:#c0392b}
+body.light-mode #stage{background:linear-gradient(145deg,#f4f0fa 0%,#eef3fb 35%,#eff6f8 60%,#f0f8f4 100%)}
 body.light-mode .aurora{mix-blend-mode:multiply;opacity:.55}
 body.light-mode .nav{background:rgba(255,255,255,.7);border-color:rgba(18,19,26,.12)}
 body.light-mode .nav:hover{background:rgba(255,255,255,.95)}
@@ -642,7 +643,7 @@ body.light-mode .gapzone .bk{background:#fff}
 body.light-mode .layer.us .name .phi,body.light-mode .mark .phi{color:var(--gold)}
 body.light-mode #bar{background:var(--gold)}
 body.light-mode .sowhat p b,body.light-mode .stage .no{color:#12131a}
-body.light-mode .aurora-mark{background:linear-gradient(100deg,#8a6d1f 0%,#8a6d1f 28%,#0f8f7c 40%,#2dbf9f 46%,#534ab7 53%,#b23a55 61%,#8a6d1f 72%,#8a6d1f 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text}
+body.light-mode .aurora-mark{background:linear-gradient(100deg,#0f1c3a 0%,#0f1c3a 28%,#0f8f7c 40%,#2dbf9f 46%,#534ab7 53%,#b23a55 61%,#0f1c3a 72%,#0f1c3a 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text}
 body.light-mode .aurora-mark::before{opacity:.25}
 
 /* ── close slide: outro video as background ── */
@@ -654,7 +655,7 @@ body.light-mode .aurora-mark::before{opacity:.25}
   background:linear-gradient(180deg,rgba(6,6,14,.35) 0%,rgba(6,6,14,.55) 45%,rgba(6,6,14,.35) 100%)}
 #s10 h2,#s10 .three,#s10 .cta{position:relative;z-index:2}
 #s10 .chrome{z-index:2}
-body.light-mode .bgshade{background:linear-gradient(90deg,rgba(243,242,236,.9) 0%,rgba(243,242,236,.65) 55%,rgba(243,242,236,.3) 100%)}
+body.light-mode .bgshade{background:linear-gradient(90deg,rgba(239,243,250,.9) 0%,rgba(239,243,250,.65) 55%,rgba(239,243,250,.3) 100%)}
 
 /* 10 close */
 #s10{justify-content:center}
@@ -664,9 +665,9 @@ body.light-mode .bgshade{background:linear-gradient(90deg,rgba(243,242,236,.9) 0
 #s10 .three b{font-family:var(--serif);font-weight:700;font-size:19px;display:block;margin-bottom:7px}
 #s10 .three p{font-size:14px;color:var(--gray);line-height:1.5}
 #s10 .cta{margin-top:46px;font-size:18px;color:var(--dim)}
-#s10 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,168,78,.4)}
+#s10 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--arb),.4)}
 #s10 .cta small{display:block;font-size:13px;color:var(--gray);margin-top:10px}
-#s10 .cta small a{border-bottom-color:rgba(200,168,78,.25)}
+#s10 .cta small a{border-bottom-color:rgba(var(--arb),.25)}
 
 #bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);transition:width .25s ease}
 a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
@@ -700,7 +701,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
   <section class="slide on" id="s1">
     <div class="titlegrid">
       <div class="tleft">
-        <div class="mark aurora-mark">K-<span class="phi">Φ</span></div>
+        <div class="mark aurora-mark">K-<span class="phi">φ</span></div>
         <h1>The FP&amp;A-to-cash bridge your CFO has been missing</h1>
         <p class="sub" style="margin-bottom:auto">From general-ledger actuals to a dated cash position, in one platform.
            No spreadsheet handoff between planning and treasury.</p>
@@ -712,10 +713,10 @@ html:fullscreen,body:fullscreen{overflow:hidden}
             <div class="note">Balances, value dates, settlement</div></div>
           <div class="layer"><div class="name">TMS — Kyriba and peers</div>
             <div class="note">Positioning, payments, day 0 – 5</div></div>
-          <div class="layer us"><div class="name mark">K-<span class="phi">Φ</span></div>
+          <div class="layer us"><div class="name mark">K-<span class="phi">φ</span></div>
             <div class="note">Statements, budgets and dated cash — weeks to quarters</div></div>
           <div class="layer ghost"><div class="name">The bridging workbook</div>
-            <div class="note">What K-Φ takes off the desk</div></div>
+            <div class="note">What K-φ takes off the desk</div></div>
           <div class="layer"><div class="name">ERP / general ledger</div>
             <div class="note">SAP · Oracle · NetSuite · QuickBooks · Xero</div></div>
         </div></div>
@@ -753,7 +754,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
       </div>
     </div>
     <div class="fill">
-      <div class="mk">K-<span>Φ</span><em>fills the middle</em></div>
+      <div class="mk">K-<span>φ</span><em>fills the middle</em></div>
       <div class="f"><b><span class="cad"><span class="dot" id="dot-g"></span></span> Weeks 2 – 13 — the ledger runs off · <span id="ver">v14</span></b>
         <p>Open receivables, payables and debt, dated by how each counterparty actually pays. A new version publishes each close and the previous one locks.</p></div>
       <div class="f"><b><span class="cad"><span class="dot" id="dot-b"></span></span> Next 3 quarters — the plan carries it</b>
@@ -843,13 +844,13 @@ html:fullscreen,body:fullscreen{overflow:hidden}
         </div>
         <svg viewBox="0 0 560 96" xmlns="http://www.w3.org/2000/svg">
           <line x1="0" y1="88" x2="560" y2="88" stroke="rgba(154,164,180,.3)"/>
-          <polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,87.9 91.0,87.7 98.0,87.2 105.0,86.0 112.0,83.9 119.0,80.4 126.0,75.5 133.0,70.0 140.0,65.1 147.0,62.3 154.0,62.5 161.0,65.7 168.0,70.8 175.0,76.3 182.0,81.0 189.0,84.3 196.0,86.3 203.0,87.3 210.0,87.7 217.0,87.9 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--teal)" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,87.9 154.0,87.6 161.0,87.1 168.0,86.1 175.0,84.3 182.0,81.4 189.0,77.6 196.0,73.3 203.0,69.3 210.0,66.6 217.0,66.1 224.0,67.9 231.0,71.4 238.0,75.8 245.0,79.9 252.0,83.2 259.0,85.4 266.0,86.8 273.0,87.5 280.0,87.8 287.0,87.9 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,87.9 224.0,87.8 231.0,87.5 238.0,86.9 245.0,85.8 252.0,83.9 259.0,81.0 266.0,77.0 273.0,72.0 280.0,66.8 287.0,62.1 294.0,58.9 301.0,58.0 308.0,59.6 315.0,63.3 322.0,68.3 329.0,73.5 336.0,78.2 343.0,81.9 350.0,84.5 357.0,86.2 364.0,87.1 371.0,87.6 378.0,87.8 385.0,87.9 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--gold)" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,88.0 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,87.9 322.0,87.8 329.0,87.6 336.0,87.2 343.0,86.5 350.0,85.4 357.0,83.7 364.0,81.4 371.0,78.6 378.0,75.6 385.0,72.9 392.0,70.9 399.0,70.0 406.0,70.5 413.0,72.2 420.0,74.8 427.0,77.7 434.0,80.6 441.0,83.1 448.0,85.0 455.0,86.3 462.0,87.1 469.0,87.5 476.0,87.8 483.0,87.9 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="#e0b44c" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,88.0 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,87.9 413.0,87.7 420.0,87.3 427.0,86.5 434.0,85.2 441.0,83.3 448.0,81.0 455.0,78.7 462.0,76.8 469.0,76.0 476.0,76.5 483.0,78.1 490.0,80.3 497.0,82.7 504.0,84.7 511.0,86.1 518.0,87.1 525.0,87.6 532.0,87.8 539.0,87.9 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--coral)" stroke-width="1.6" opacity=".85"/>
+          <polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,87.9 91.0,87.7 98.0,87.2 105.0,86.0 112.0,83.9 119.0,80.4 126.0,75.5 133.0,70.0 140.0,65.1 147.0,62.3 154.0,62.5 161.0,65.7 168.0,70.8 175.0,76.3 182.0,81.0 189.0,84.3 196.0,86.3 203.0,87.3 210.0,87.7 217.0,87.9 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--teal)" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,87.9 154.0,87.6 161.0,87.1 168.0,86.1 175.0,84.3 182.0,81.4 189.0,77.6 196.0,73.3 203.0,69.3 210.0,66.6 217.0,66.1 224.0,67.9 231.0,71.4 238.0,75.8 245.0,79.9 252.0,83.2 259.0,85.4 266.0,86.8 273.0,87.5 280.0,87.8 287.0,87.9 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,87.9 224.0,87.8 231.0,87.5 238.0,86.9 245.0,85.8 252.0,83.9 259.0,81.0 266.0,77.0 273.0,72.0 280.0,66.8 287.0,62.1 294.0,58.9 301.0,58.0 308.0,59.6 315.0,63.3 322.0,68.3 329.0,73.5 336.0,78.2 343.0,81.9 350.0,84.5 357.0,86.2 364.0,87.1 371.0,87.6 378.0,87.8 385.0,87.9 392.0,88.0 399.0,88.0 406.0,88.0 413.0,88.0 420.0,88.0 427.0,88.0 434.0,88.0 441.0,88.0 448.0,88.0 455.0,88.0 462.0,88.0 469.0,88.0 476.0,88.0 483.0,88.0 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--gold)" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,88.0 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,87.9 322.0,87.8 329.0,87.6 336.0,87.2 343.0,86.5 350.0,85.4 357.0,83.7 364.0,81.4 371.0,78.6 378.0,75.6 385.0,72.9 392.0,70.9 399.0,70.0 406.0,70.5 413.0,72.2 420.0,74.8 427.0,77.7 434.0,80.6 441.0,83.1 448.0,85.0 455.0,86.3 462.0,87.1 469.0,87.5 476.0,87.8 483.0,87.9 490.0,88.0 497.0,88.0 504.0,88.0 511.0,88.0 518.0,88.0 525.0,88.0 532.0,88.0 539.0,88.0 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="#E6FF00" stroke-width="1.6" opacity=".85"/><polyline points="0.0,88.0 7.0,88.0 14.0,88.0 21.0,88.0 28.0,88.0 35.0,88.0 42.0,88.0 49.0,88.0 56.0,88.0 63.0,88.0 70.0,88.0 77.0,88.0 84.0,88.0 91.0,88.0 98.0,88.0 105.0,88.0 112.0,88.0 119.0,88.0 126.0,88.0 133.0,88.0 140.0,88.0 147.0,88.0 154.0,88.0 161.0,88.0 168.0,88.0 175.0,88.0 182.0,88.0 189.0,88.0 196.0,88.0 203.0,88.0 210.0,88.0 217.0,88.0 224.0,88.0 231.0,88.0 238.0,88.0 245.0,88.0 252.0,88.0 259.0,88.0 266.0,88.0 273.0,88.0 280.0,88.0 287.0,88.0 294.0,88.0 301.0,88.0 308.0,88.0 315.0,88.0 322.0,88.0 329.0,88.0 336.0,88.0 343.0,88.0 350.0,88.0 357.0,88.0 364.0,88.0 371.0,88.0 378.0,88.0 385.0,88.0 392.0,88.0 399.0,88.0 406.0,87.9 413.0,87.7 420.0,87.3 427.0,86.5 434.0,85.2 441.0,83.3 448.0,81.0 455.0,78.7 462.0,76.8 469.0,76.0 476.0,76.5 483.0,78.1 490.0,80.3 497.0,82.7 504.0,84.7 511.0,86.1 518.0,87.1 525.0,87.6 532.0,87.8 539.0,87.9 546.0,88.0 553.0,88.0 560.0,88.0" fill="none" stroke="var(--coral)" stroke-width="1.6" opacity=".85"/>
           <text x="150" y="42" text-anchor="middle" font-size="9" fill="var(--teal)">US · 45d</text>
           <text x="300" y="40" text-anchor="middle" font-size="9" fill="var(--gold)">EU · 80d</text>
           <text x="470" y="62" text-anchor="middle" font-size="9" fill="var(--coral)">one late client · 120d</text>
         </svg>
         <ul>
-          <li><b>Each cell's DSO is measured, not typed</b> — per entity, BU and counterparty, from settlement history. K-Φ computes and segregates them; they sit there as rule inputs.</li>
+          <li><b>Each cell's DSO is measured, not typed</b> — per entity, BU and counterparty, from settlement history. K-φ computes and segregates them; they sit there as rule inputs.</li>
           <li><b>One rule, written once, applied at the grain you choose</b> — "collect AR at measured DSO, scope entity × counterparty". The engine runs the 360; nobody keys them.</li>
           <li><b>A change shows up where it happens</b> — one client slipping to 120 days moves one curve, in the right month.</li>
         </ul>
@@ -868,7 +869,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
       <div class="sc"><div class="n">1</div><h3>Half the cash flow.</h3>
         <svg viewBox="0 0 360 118" xmlns="http://www.w3.org/2000/svg">
   <text x="0" y="14" font-size="10" fill="var(--gray)" letter-spacing="1">WHAT MOVES CASH IN A QUARTER</text>
-  <rect class="seg" x="0" y="34" width="106" height="30" rx="3" fill="rgba(45,212,191,.85)" style="animation-delay:0.55s"/><rect class="seg" x="108" y="34" width="77" height="30" rx="3" fill="rgba(45,212,191,.85)" style="animation-delay:0.67s"/><rect class="seg" x="187" y="34" width="63" height="30" rx="3" fill="rgba(200,168,78,.55)" style="animation-delay:0.79s"/><rect class="seg" x="252" y="34" width="20" height="30" rx="3" fill="rgba(200,168,78,.55)" style="animation-delay:0.91s"/><rect class="seg" x="274" y="34" width="27" height="30" rx="3" fill="rgba(200,168,78,.55)" style="animation-delay:1.03s"/><rect class="seg" x="302" y="34" width="30" height="30" rx="3" fill="rgba(200,168,78,.55)" style="animation-delay:1.15s"/><rect class="seg" x="335" y="34" width="23" height="30" rx="3" fill="rgba(200,168,78,.55)" style="animation-delay:1.27s"/><text x="53" y="82" text-anchor="middle" font-size="9" fill="var(--teal)">Collections</text><text x="147" y="82" text-anchor="middle" font-size="9" fill="var(--teal)">Payables</text><text x="219" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Payroll</text><text x="262" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Tax</text><text x="287" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Debt</text><text x="318" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">CapEx</text><text x="346" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">IC</text>
+  <rect class="seg" x="0" y="34" width="106" height="30" rx="3" fill="rgba(45,212,191,.85)" style="animation-delay:0.55s"/><rect class="seg" x="108" y="34" width="77" height="30" rx="3" fill="rgba(45,212,191,.85)" style="animation-delay:0.67s"/><rect class="seg" x="187" y="34" width="63" height="30" rx="3" fill="rgba(var(--arb),.55)" style="animation-delay:0.79s"/><rect class="seg" x="252" y="34" width="20" height="30" rx="3" fill="rgba(var(--arb),.55)" style="animation-delay:0.91s"/><rect class="seg" x="274" y="34" width="27" height="30" rx="3" fill="rgba(var(--arb),.55)" style="animation-delay:1.03s"/><rect class="seg" x="302" y="34" width="30" height="30" rx="3" fill="rgba(var(--arb),.55)" style="animation-delay:1.15s"/><rect class="seg" x="335" y="34" width="23" height="30" rx="3" fill="rgba(var(--arb),.55)" style="animation-delay:1.27s"/><text x="53" y="82" text-anchor="middle" font-size="9" fill="var(--teal)">Collections</text><text x="147" y="82" text-anchor="middle" font-size="9" fill="var(--teal)">Payables</text><text x="219" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Payroll</text><text x="262" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Tax</text><text x="287" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">Debt</text><text x="318" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">CapEx</text><text x="346" y="82" text-anchor="middle" font-size="9" fill="var(--gray)">IC</text>
   <line class="draw" x1="0" y1="100" x2="187" y2="100" stroke="var(--teal)" stroke-width="2"/>
   <text x="0" y="114" font-size="9.5" fill="var(--teal)">what AR/AP forecasting sees · ~half</text>
 </svg>
@@ -885,11 +886,11 @@ html:fullscreen,body:fullscreen{overflow:hidden}
   </g>
   <text x="200" y="36" font-size="9.5" fill="var(--gold)">Ledger · projected statements</text>
   <g class="seg" style="animation-delay:1.3s">
-    <rect x="200" y="42" width="160" height="16" rx="3" fill="rgba(200,168,78,.22)" stroke="rgba(200,168,78,.55)"/>
+    <rect x="200" y="42" width="160" height="16" rx="3" fill="rgba(var(--arb),.22)" stroke="rgba(var(--arb),.55)"/>
     <text x="206" y="53" font-size="9" fill="var(--white)">Balance sheet</text><text x="354" y="53" font-size="8.5" fill="var(--gold)" text-anchor="end">AR · AP · debt · cash</text>
-    <rect x="200" y="62" width="160" height="16" rx="3" fill="rgba(200,168,78,.16)" stroke="rgba(200,168,78,.4)"/>
+    <rect x="200" y="62" width="160" height="16" rx="3" fill="rgba(var(--arb),.16)" stroke="rgba(var(--arb),.4)"/>
     <text x="206" y="73" font-size="9" fill="var(--white)">P&amp;L</text><text x="354" y="73" font-size="8.5" fill="var(--gold)" text-anchor="end">vs budget, line by line</text>
-    <rect x="200" y="82" width="160" height="16" rx="3" fill="rgba(200,168,78,.16)" stroke="rgba(200,168,78,.4)"/>
+    <rect x="200" y="82" width="160" height="16" rx="3" fill="rgba(var(--arb),.16)" stroke="rgba(var(--arb),.4)"/>
     <text x="206" y="93" font-size="9" fill="var(--white)">Cash flow</text><text x="354" y="93" font-size="8.5" fill="var(--gold)" text-anchor="end">direct &amp; indirect</text>
   </g>
   <text x="200" y="112" font-size="9" fill="var(--gray)">covenants, exposures, variance — read from here</text>
@@ -901,8 +902,8 @@ html:fullscreen,body:fullscreen{overflow:hidden}
   <text x="0" y="36" font-size="9.5" fill="var(--dim)">Balance-sheet hedge · positions</text>
   <g class="seg" style="animation-delay:1.6s">
     <rect x="0" y="42" width="90" height="14" rx="2" fill="rgba(45,212,191,.85)"/>
-    <rect x="94" y="42" width="120" height="14" rx="2" fill="rgba(200,168,78,.55)"/>
-    <rect x="218" y="42" width="142" height="14" rx="2" fill="rgba(200,168,78,.55)"/>
+    <rect x="94" y="42" width="120" height="14" rx="2" fill="rgba(var(--arb),.55)"/>
+    <rect x="218" y="42" width="142" height="14" rx="2" fill="rgba(var(--arb),.55)"/>
   </g>
   <text x="45" y="66" font-size="8.5" fill="var(--teal)" text-anchor="middle">trade AR/AP</text>
   <text x="154" y="66" font-size="8.5" fill="var(--gray)" text-anchor="middle">IC loans</text>
@@ -910,7 +911,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
   <text x="0" y="84" font-size="9.5" fill="var(--dim)">Cash-flow hedge · forecast flows</text>
   <g class="seg" style="animation-delay:1.85s">
     <rect x="0" y="90" width="52" height="14" rx="2" fill="rgba(45,212,191,.85)"/>
-    <rect x="56" y="90" width="304" height="14" rx="2" fill="rgba(200,168,78,.55)"/>
+    <rect x="56" y="90" width="304" height="14" rx="2" fill="rgba(var(--arb),.55)"/>
   </g>
   <text x="26" y="114" font-size="8.5" fill="var(--teal)" text-anchor="middle">invoices held</text>
   <text x="208" y="114" font-size="8.5" fill="var(--gray)" text-anchor="middle">projected revenue &amp; costs by currency, from the ledger run-rate and the budget</text>
@@ -943,7 +944,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
 <g style="animation:spin 8s linear infinite;transform-origin:20px 21px" stroke="rgba(45,212,191,.7)" fill="none" stroke-width="1.2">
 <circle cx="20" cy="21" r="5"/><path d="M20 14v-2m0 18v2m-7-11h-2m16 0h2m-4.9-5.1 1.4-1.4m-11.8 11.8 1.4 1.4m0-12.6-1.4-1.4m11.8 11.8-1.4 1.4"/>
 </g>
-<g style="animation:spin 6s linear infinite reverse;transform-origin:38px 17px" stroke="rgba(200,168,78,.65)" fill="none" stroke-width="1">
+<g style="animation:spin 6s linear infinite reverse;transform-origin:38px 17px" stroke="rgba(var(--arb),.65)" fill="none" stroke-width="1">
 <circle cx="38" cy="17" r="3.5"/><path d="M38 12v-1.5m0 13v1.5m-5-8h-1.5m11.5 0h1.5m-3.5-3.5 1-1m-8.5 8.5 1 1m0-9-1-1m8.5 8.5-1 1"/>
 </g></svg></td><td class="k">Building the statements</td>
           <td class="pl">Handed over as built — assembled and checked by hand, no balance sheet behind them</td>
@@ -955,9 +956,9 @@ html:fullscreen,body:fullscreen{overflow:hidden}
           <td class="pl">Direct only, if at all</td>
           <td class="gl">Direct and indirect, both derived from the same import</td></tr>
         <tr class="gtop"><td class="grp" rowspan="3">Connecting<br>the dots<svg class="grp-icon" viewBox="0 0 56 42" xmlns="http://www.w3.org/2000/svg">
-<line x1="14" y1="12" x2="28" y2="30" stroke="rgba(200,168,78,.5)" stroke-width="1" stroke-dasharray="22" stroke-dashoffset="22" style="animation:dash 2.5s ease 0s infinite"/>
+<line x1="14" y1="12" x2="28" y2="30" stroke="rgba(var(--arb),.5)" stroke-width="1" stroke-dasharray="22" stroke-dashoffset="22" style="animation:dash 2.5s ease 0s infinite"/>
 <line x1="28" y1="30" x2="42" y2="16" stroke="rgba(45,212,191,.5)" stroke-width="1" stroke-dasharray="18" stroke-dashoffset="18" style="animation:dash 2.5s ease .8s infinite"/>
-<circle cx="14" cy="12" fill="rgba(200,168,78,.75)" style="animation:blink 2.5s ease infinite"><animate attributeName="r" values="2;3.5;2" dur="2.5s" repeatCount="indefinite"/></circle>
+<circle cx="14" cy="12" fill="rgba(var(--arb),.75)" style="animation:blink 2.5s ease infinite"><animate attributeName="r" values="2;3.5;2" dur="2.5s" repeatCount="indefinite"/></circle>
 <circle cx="28" cy="30" fill="rgba(45,212,191,.75)" style="animation:blink 2.5s ease .4s infinite"><animate attributeName="r" values="2;3.5;2" dur="2.5s" begin=".4s" repeatCount="indefinite"/></circle>
 <circle cx="42" cy="16" fill="rgba(224,112,138,.75)" style="animation:blink 2.5s ease .8s infinite"><animate attributeName="r" values="2;3.5;2" dur="2.5s" begin=".8s" repeatCount="indefinite"/></circle>
 </svg></td><td class="k">Measuring how they pay</td>
@@ -971,8 +972,8 @@ html:fullscreen,body:fullscreen{overflow:hidden}
           <td class="gl">Headroom monitored on the forecast itself, and stress-tested with the scenario, before the breach</td></tr>
         <tr class="gtop"><td class="grp" rowspan="3">Historisation<svg class="grp-icon" viewBox="0 0 56 42" xmlns="http://www.w3.org/2000/svg">
 <g fill="none" stroke-width="1.2">
-<ellipse cx="28" cy="32" rx="18" ry="5" stroke="rgba(200,168,78,.6)" style="animation:pulse2 3s ease 0s infinite"/>
-<ellipse cx="28" cy="24" rx="18" ry="5" stroke="rgba(200,168,78,.5)" style="animation:pulse2 3s ease .5s infinite"/>
+<ellipse cx="28" cy="32" rx="18" ry="5" stroke="rgba(var(--arb),.6)" style="animation:pulse2 3s ease 0s infinite"/>
+<ellipse cx="28" cy="24" rx="18" ry="5" stroke="rgba(var(--arb),.5)" style="animation:pulse2 3s ease .5s infinite"/>
 <ellipse cx="28" cy="16" rx="18" ry="5" stroke="rgba(45,212,191,.5)" style="animation:pulse2 3s ease 1s infinite"/>
 <ellipse cx="28" cy="8" rx="18" ry="5" stroke="rgba(45,212,191,.6)" style="animation:pulse2 3s ease 1.5s infinite"/>
 </g></svg></td><td class="k">Cutting a version</td>
@@ -998,7 +999,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
   <!-- 10 -->
   <section class="slide" id="s9">
     <div class="eyebrow">How it works</div>
-    <h2>GL and budget in. K-Φ cooks. Decisions out.</h2>
+    <h2>GL and budget in. K-φ cooks. Decisions out.</h2>
     <div class="fun">
       <div class="ing gl"><b>General ledger</b><span>every entry, dated, by counterparty — QuickBooks, Xero, 19 ERP formats, or a CSV</span></div>
       <div class="ing fx"><b>FX rates</b></div>
@@ -1007,8 +1008,8 @@ html:fullscreen,body:fullscreen{overflow:hidden}
       <svg class="fsvg" viewBox="0 0 1128 314" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="fgrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="rgba(200,168,78,.08)"/>
-            <stop offset=".6" stop-color="rgba(200,168,78,.22)"/>
+            <stop offset="0" stop-color="rgba(var(--arb),.08)"/>
+            <stop offset=".6" stop-color="rgba(var(--arb),.22)"/>
             <stop offset="1" stop-color="rgba(45,212,191,.22)"/>
           </linearGradient>
         </defs>
@@ -1022,7 +1023,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
         <path class="drop" d="M564,232 C564,270 942,250 942,244"/>
       </svg>
       <div class="cook">
-        <div class="m">K-<span class="phi">Φ</span></div>
+        <div class="m">K-<span class="phi">φ</span></div>
         <p>flow rules measured from settlement history · versioned at each close · ten scenario levers</p>
       </div>
 
@@ -1032,7 +1033,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
     </div>
     <div class="claude"><b>All of it exposed to Claude</b>
       <p>Native MCP server with your own login: read the forecast, run a scenario, write it back — scoped per tenant, every action in the audit trail.</p></div>
-    <p class="foot">Kyriba is a trademark of Kyriba Corp. K-Φ is an independent product of K-phi Enterprise Kft. and is not affiliated with, endorsed by, or partnered with Kyriba. Intuit and QuickBooks are registered trademarks of Intuit Inc.</p>
+    <p class="foot">Kyriba is a trademark of Kyriba Corp. K-φ is an independent product of K-phi Enterprise Kft. and is not affiliated with, endorsed by, or partnered with Kyriba. Intuit and QuickBooks are registered trademarks of Intuit Inc.</p>
     <div class="chrome"><div class="sections"><span>The problem</span><span class="here">The solution</span></div><div class="count">07 / 9</div></div>
   </section>
 
@@ -1059,35 +1060,35 @@ html:fullscreen,body:fullscreen{overflow:hidden}
         <div class="big">Three calls.<em>30 minutes each</em><small>No consultant, no project plan, no licence until you've seen your own numbers.</small></div>
         <div class="calls">
           <div class="call"><svg class="call-icon" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg">
-<g style="animation:scan 3s ease-in-out infinite" stroke="#8a6d1f" fill="none" stroke-width="1.5">
+<g style="animation:scan 3s ease-in-out infinite" stroke="#0f1c3a" fill="none" stroke-width="1.5">
 <circle cx="22" cy="16" r="8"/><line x1="28" y1="22" x2="36" y2="30"/>
 </g>
-<g stroke="#8a6d1f" fill="none" stroke-width=".8" opacity=".4">
+<g stroke="#0f1c3a" fill="none" stroke-width=".8" opacity=".4">
 <line x1="48" y1="10" x2="100" y2="10"/><line x1="48" y1="16" x2="90" y2="16"/><line x1="48" y1="22" x2="80" y2="22"/>
 </g></svg><i>1 · 30 MIN</i><b>Discovery call</b><span>your entities, your systems, your horizon</span></div>
           <div class="ar">→</div>
           <div class="call"><svg class="call-icon" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg">
-<g stroke="#8a6d1f" fill="none" stroke-width="1.3">
-<rect x="10" y="10" width="22" height="16" rx="3" opacity=".6"/><text x="16" y="22" font-size="8" fill="#8a6d1f" stroke="none" opacity=".7">ERP</text>
-<rect x="88" y="10" width="22" height="16" rx="3" opacity=".6"/><text x="92" y="22" font-size="8" fill="#8a6d1f" stroke="none" opacity=".7">TMS</text>
+<g stroke="#0f1c3a" fill="none" stroke-width="1.3">
+<rect x="10" y="10" width="22" height="16" rx="3" opacity=".6"/><text x="16" y="22" font-size="8" fill="#0f1c3a" stroke="none" opacity=".7">ERP</text>
+<rect x="88" y="10" width="22" height="16" rx="3" opacity=".6"/><text x="92" y="22" font-size="8" fill="#0f1c3a" stroke="none" opacity=".7">TMS</text>
 </g>
 <g style="animation:plug 2.8s ease-in-out infinite">
-<line x1="32" y1="18" x2="50" y2="18" stroke="#8a6d1f" stroke-width="1.2" stroke-dasharray="3 3"/>
-<rect x="50" y="12" width="20" height="12" rx="2" fill="none" stroke="#8a6d1f" stroke-width="1.3"/>
-<text x="53" y="21" font-size="7" fill="#8a6d1f" font-weight="600">K-Φ</text>
+<line x1="32" y1="18" x2="50" y2="18" stroke="#0f1c3a" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="50" y="12" width="20" height="12" rx="2" fill="none" stroke="#0f1c3a" stroke-width="1.3"/>
+<text x="53" y="21" font-size="7" fill="#0f1c3a" font-weight="600">K-φ</text>
 </g>
-<line x1="70" y1="18" x2="88" y2="18" stroke="#8a6d1f" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="70" y1="18" x2="88" y2="18" stroke="#0f1c3a" stroke-width="1.2" stroke-dasharray="3 3"/>
 </svg><i>2 · 30 MIN</i><b>Connectivity &amp; rules review</b><span>ERP in, TMS out — and the business rules we derived</span></div>
           <div class="ar">→</div>
           <div class="call"><svg class="call-icon" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg">
-<g fill="#8a6d1f" opacity=".6">
+<g fill="#0f1c3a" opacity=".6">
 <rect x="18" y="20" width="8" height="12" rx="1" style="transform-origin:22px 32px;animation:bars 2.4s ease .0s infinite"/>
 <rect x="30" y="14" width="8" height="18" rx="1" style="transform-origin:34px 32px;animation:bars 2.4s ease .3s infinite"/>
 <rect x="42" y="8" width="8" height="24" rx="1" style="transform-origin:46px 32px;animation:bars 2.4s ease .6s infinite"/>
 <rect x="54" y="12" width="8" height="20" rx="1" style="transform-origin:58px 32px;animation:bars 2.4s ease .9s infinite"/>
 <rect x="66" y="6" width="8" height="26" rx="1" style="transform-origin:70px 32px;animation:bars 2.4s ease 1.2s infinite"/>
 </g>
-<line x1="14" y1="32" x2="78" y2="32" stroke="#8a6d1f" stroke-width=".8" opacity=".4"/>
+<line x1="14" y1="32" x2="78" y2="32" stroke="#0f1c3a" stroke-width=".8" opacity=".4"/>
 </svg><i>3 · 30 MIN</i><b>Demo on your data</b><span>your ledger, your forecast, your covenants</span></div>
         </div>
       </div>
@@ -1214,7 +1215,7 @@ html:fullscreen,body:fullscreen{overflow:hidden}
     var dot=document.createElement("div");
     dot.style.cssText="position:absolute;border-radius:50;width:"+sz+"px;height:"+sz+"px;"
       +"left:"+(cx-sz/2)+"px;top:"+(cy-sz/2)+"px;"
-      +"background:"+(goingLight?"#F3F2EC":"#c8a84e")+";"
+      +"background:"+(goingLight?"#eef3fb":"#E6FF00")+";"
       +"transform:scale(0);opacity:.18;"
       +"animation:rippleOut .65s cubic-bezier(.22,1,.36,1) forwards;";
     ripple.appendChild(dot);
@@ -1290,6 +1291,29 @@ html:fullscreen,body:fullscreen{overflow:hidden}
     touchY=null;
     if(Math.abs(dy)>50)go(dy>0?i+1:i-1);
   },{passive:true});
+})();
+</script>
+<script id="kphi-host-bridge">
+/* when this deck is shown inside the overview deck: follow its theme, hand Esc and the Build link back to it */
+(function(){
+  if(window.parent===window)return;
+  var host=window.parent,btn=document.getElementById("themeToggle");
+  function isLight(){return document.body.classList.contains("light-mode")}
+  function setTheme(l){document.body.classList.toggle("light-mode",l);if(btn)btn.textContent=l?"\u263E":"\u2600"}
+  function tell(m){try{host.postMessage(m,"*")}catch(e){}}
+  window.addEventListener("message",function(e){
+    var m=e.data||{};if(e.source!==host)return;
+    if(m.kphiTheme)setTheme(m.kphiTheme==="light");
+    if(m.kphiKey)document.dispatchEvent(new KeyboardEvent("keydown",{key:m.kphiKey,bubbles:true,cancelable:true}));
+  });
+  new MutationObserver(function(){tell({kphiTheme:isLight()?"light":"dark"})}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&e.isTrusted)tell({kphiClose:1})});
+  [].forEach.call(document.querySelectorAll("a[href]"),function(a){
+    var h=a.getAttribute("href");
+    if(/^https?:/.test(h)){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}
+    else if(h==="build/"){a.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();tell({kphiOpen:"custom"})})}
+  });
+  tell({kphiReady:1});
 })();
 </script>
 </body>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-φ: the platform in one deck</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta property="og:title" content="K-φ: Buy and Build">
+<meta name="description" content="K-φ in one deck: the market, the Buy and Build paradigm, AgentK, the building blocks and the Academy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2257%20-710%201773%20915%22%3E%3Cpath%20d%3D%22M66.9658203125%200.0V-700.0H201.963623046875V-422.8603515625L455.275634765625%20-700.0H621.65234375L363.9970703125%20-422.758544921875L629.16943359375%200.0H464.447998046875L267.65380859375%20-318.484375L201.963623046875%20-247.794189453125V0.0Z%20M706.103271484375%20-233.311279296875V-345.93017578125H1127.895263671875V-233.311279296875Z%20M1820.3567467652495%20-259.0018484288355Q1820.3567467652495%20-133.8558225508318%201756.4085027726433%20-65.7818853974122Q1692.4602587800368%202.2920517560073934%201572.3567467652495%208.251386321626617V194.82439926062847H1463.2550831792976V9.168207024029574Q1345.4436229205176%204.1256931608133085%201283.558225508318%20-61.426987060998144Q1221.6728280961183%20-126.9796672828096%201221.6728280961183%20-249.3752310536044Q1221.6728280961183%20-362.6025878003697%201271.181146025878%20-425.8632162661737Q1320.6894639556376%20-489.1238447319778%201427.4990757855821%20-507.00184842883544L1437.1256931608132%20-424.94639556377075Q1394.4935304990759%20-413.9445471349353%201371.1146025878004%20-367.8743068391867Q1347.735674676525%20-321.80406654343807%201347.735674676525%20-249.3752310536044Q1347.735674676525%20-168.69500924214418%201377.0739371534196%20-124.68761552680222Q1406.4121996303143%20-80.68022181146026%201463.2550831792976%20-76.55452865064694V-321.80406654343807Q1463.2550831792976%20-412.56931608133084%201503.1367837338262%20-459.32717190388166Q1543.018484288355%20-506.0850277264325%201628.2828096118299%20-506.0850277264325Q1715.8391866913123%20-506.0850277264325%201768.0979667282809%20-438.92791127541585Q1820.3567467652495%20-371.7707948243992%201820.3567467652495%20-259.0018484288355ZM1694.2939001848429%20-259.91866913123846Q1694.2939001848429%20-426.3216266173752%201628.7412199630314%20-426.3216266173752Q1572.3567467652495%20-426.3216266173752%201572.3567467652495%20-320.4288354898336V-76.09611829944546Q1631.0332717190388%20-78.84658040665434%201662.6635859519408%20-124.6876155268022Q1694.2939001848429%20-170.52865064695007%201694.2939001848429%20-259.91866913123846Z%22/%3E%3C/svg%3E")}
+:root{
+  --bg:#06060e; --card:#0c0c1a; --gold:#E6FF00; --arb:230,255,0; --teal:#2dd4bf;
+  --white:#eeeef0; --gray:#9aa4b4; --line:#1e1e33; --coral:#e0708a;
+  --dim:#d3d8e2;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+     overflow:hidden;display:flex;align-items:center;justify-content:center}
+#viewport{position:relative;width:100vw;height:100vh;overflow:hidden}
+#stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;
+       transform-origin:center center;background:var(--bg)}
+
+.slide{position:absolute;inset:0;padding:58px 76px 70px;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transform:translateY(100%) scale(0.95);filter:blur(4px);
+  transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s cubic-bezier(.4,0,.2,1),filter .7s}
+.slide.on{opacity:1;pointer-events:all;transform:translateY(0) scale(1);filter:blur(0)}
+.slide.above{opacity:0;transform:translateY(-30%) scale(0.9);filter:blur(6px);pointer-events:none}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.005em}
+h2{font-size:40px;max-width:27ch}
+.eyebrow{color:var(--gold);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:13px}
+.lede{font-size:17px;color:var(--dim);max-width:66ch;margin-top:16px;line-height:1.55}
+
+.chrome{position:absolute;left:76px;right:76px;bottom:30px;display:flex;align-items:center;
+        gap:16px;font-size:11.5px;color:var(--gray);letter-spacing:.03em}
+.chrome .sections{display:flex;gap:20px}
+.chrome .sections span{opacity:.42}
+.chrome .sections span.here{opacity:1;color:var(--white)}
+.chrome .sections span.here::before{content:"";display:inline-block;width:13px;height:1px;
+        background:var(--gold);vertical-align:middle;margin-right:8px}
+.chrome .count{margin-left:auto}
+
+.mark{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1}
+.mark .phi{color:var(--gold)}
+
+/* generic */
+.cols{display:grid;gap:30px;margin-top:30px;flex:1}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.item h3{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:9px;line-height:1.25}
+.item p{font-size:14.5px;color:var(--gray);line-height:1.55;max-width:40ch}
+.numbered{display:flex;gap:14px}
+.numbered .n{font-family:var(--serif);font-size:19px;color:var(--gold);flex:none;width:20px;line-height:1.4}
+
+/* ── aurora borealis ─────────────────────────────────────────── */
+.aurora{position:absolute;left:0;right:0;top:-26px;height:150px;overflow:hidden;pointer-events:none;
+  z-index:0;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 34%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 34%,transparent 100%)}
+.aurora svg{width:1680px;height:150px;display:block}
+@keyframes drift{to{transform:translateX(-320px)}}
+.rib.r0{stroke-width:9;opacity:0.58;filter:blur(15px);animation:drift 26s linear infinite normal}
+.rib.r1{stroke-width:10;opacity:0.52;filter:blur(17px);animation:drift 34s linear infinite reverse}
+.rib.r2{stroke-width:11;opacity:0.42;filter:blur(20px);animation:drift 41s linear infinite normal}
+.rib.r3{stroke-width:8;opacity:0.3;filter:blur(18px);animation:drift 49s linear infinite reverse}
+.slide{z-index:1}
+@keyframes growx{to{transform:scaleX(1)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ── theme ripple ── */
+#modeRipple{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+@keyframes rippleOut{0%{transform:scale(0);opacity:.18}100%{transform:scale(1);opacity:0}}
+/* ── side nav: dots + theme toggle ── */
+.nav{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:50;
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 7px;border-radius:18px;
+  background:rgba(12,12,26,.65);border:1px solid rgba(var(--arb),.14);backdrop-filter:blur(8px);
+  opacity:.45;transition:opacity .3s,background .3s}
+.nav:hover{opacity:1;background:rgba(12,12,26,.9);border-color:rgba(var(--arb),.3)}
+.nav .dot2{width:6px;height:6px;border-radius:50%;background:rgba(238,238,240,.28);cursor:pointer;transition:all .25s}
+.nav .dot2.active{background:var(--gold);transform:scale(1.5)}
+.nav .sep{width:14px;height:1px;background:rgba(238,238,240,.14);margin:3px 0}
+.nav button{background:none;border:none;cursor:pointer;color:rgba(238,238,240,.55);font-size:15px;
+  padding:2px 4px;line-height:1;transition:color .2s}
+.nav button:hover{color:var(--gold)}
+
+/* ── light mode ── */
+body.light-mode{
+  --bg:#eff3fa; --card:rgba(255,255,255,.85); --white:#1a1a3a; --dim:#2a2a45; --gray:#4a5a6e;
+  --line:#d0d4e0; --gold:#0f1c3a; --arb:15,28,58; --teal:#1a8a5a; --coral:#c0392b}
+body.light-mode #stage{background:linear-gradient(145deg,#f4f0fa 0%,#eef3fb 35%,#eff6f8 60%,#f0f8f4 100%)}
+body.light-mode .aurora{mix-blend-mode:multiply;opacity:.55}
+body.light-mode .nav{background:rgba(255,255,255,.7);border-color:rgba(18,19,26,.12)}
+body.light-mode .nav:hover{background:rgba(255,255,255,.95)}
+body.light-mode .nav .dot2{background:rgba(18,19,26,.25)}
+body.light-mode .nav button{color:rgba(18,19,26,.55)}
+#bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);transition:width .25s ease}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+:fullscreen{background:var(--bg)}
+:fullscreen #viewport{width:100vw;height:100vh}
+::backdrop{background:var(--bg)}
+html:fullscreen,body:fullscreen{overflow:hidden}
+@media print{
+  body,#viewport{overflow:visible;display:block;height:auto}
+  #stage{position:static;transform:none;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;height:720px;page-break-after:always;break-after:page;opacity:1!important;pointer-events:all!important;transform:none!important;filter:none!important}
+  .nav{display:none}
+  #bar{display:none}
+}
+/* ══ overview deck: slide-specific ══ */
+h2{font-size:36px;max-width:none}
+.tag{display:inline-block;font-family:var(--sans);font-weight:500;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);border:1px solid rgba(45,212,191,.45);border-radius:20px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+body.light-mode .tag{border-color:rgba(26,138,90,.5)}
+.zoom{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-decoration:none;cursor:pointer;white-space:nowrap}
+.zoom::after{content:" \2197"}
+.zoom:hover{text-decoration:underline}
+.kmark{display:inline-block;width:1.94em;height:1em;background:var(--gold);vertical-align:-.2em;
+  -webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat}
+
+/* 1 cover */
+#s1{justify-content:center}
+.titlegrid{display:grid;grid-template-columns:1fr 470px;gap:44px;align-items:center}
+@keyframes auroraflow{0%{background-position:0% 0}13%{background-position:100% 0}100%{background-position:100% 0}}
+.bigmark{position:relative;width:236px;height:122px;margin-bottom:30px}
+.bigmark i{position:absolute;inset:0;
+  background:linear-gradient(100deg,#E6FF00 0%,#E6FF00 28%,#36d6a0 40%,#8fe8d0 46%,#534ab7 53%,#e6007e 61%,#E6FF00 72%,#E6FF00 100%);
+  background-size:320% 100%;animation:auroraflow 10s cubic-bezier(.45,0,.35,1) infinite;
+  -webkit-mask:var(--mark) left center/contain no-repeat;mask:var(--mark) left center/contain no-repeat}
+.bigmark i.glow{filter:blur(15px);opacity:.4}
+body.light-mode .bigmark i{background:linear-gradient(100deg,#0f1c3a 0%,#0f1c3a 28%,#1a8a5a 40%,#36d6a0 46%,#534ab7 53%,#c0392b 61%,#0f1c3a 72%,#0f1c3a 100%);background-size:320% 100%}
+body.light-mode .bigmark i.glow{opacity:.18}
+#s1 h1{font-size:40px;max-width:21ch}
+#s1 .sub{margin-top:20px;font-size:16px;color:var(--dim);max-width:46ch;line-height:1.6}
+.layers{position:relative;display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);padding:14px 16px}
+.layer .name{font-family:var(--serif);font-weight:700;font-size:16px}
+.layer .name small{display:block;font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.4}
+.layer .note{font-size:11px;color:var(--gray);text-align:right;line-height:1.4}
+.layer.us{border-color:rgba(var(--arb),.5);background:linear-gradient(90deg,rgba(var(--arb),.12),rgba(45,212,191,.06));padding:18px 16px}
+.layer.us .name{font-size:22px}
+.layer.us .note{color:var(--dim)}
+.layer.us .name em{display:block;font-style:normal;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+#s1 .layer{opacity:0}
+:is(.slide,.dslide).on .layers .layer{animation:rise .5s cubic-bezier(.4,0,.2,1) both}
+:is(.slide,.dslide).on .layers .layer:nth-child(1){animation-delay:.55s}
+:is(.slide,.dslide).on .layers .layer:nth-child(2){animation-delay:.3s}
+:is(.slide,.dslide).on .layers .layer:nth-child(3){animation-delay:.05s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 2 overview */
+#s2 h2{font-size:33px}
+.ov{display:grid;grid-template-columns:186px 46px 318px 46px 1fr;margin-top:22px;flex:1;min-height:0;align-items:stretch}
+.ov .lab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;height:14px;white-space:nowrap}
+.ov .col{display:flex;flex-direction:column;min-width:0}
+.src{flex:1;display:flex;flex-direction:column;gap:7px}
+.src div{flex:1;border:1px solid var(--line);background:var(--card);padding:0 13px;display:flex;flex-direction:column;justify-content:center}
+.src b{font-family:var(--serif);font-weight:700;font-size:14.5px}
+.src span{font-size:10.5px;color:var(--gray);margin-top:3px;line-height:1.35}
+.conn{position:relative;margin-top:24px}
+.conn::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:1px;
+  background:repeating-linear-gradient(90deg,rgba(154,164,180,.55) 0 4px,transparent 4px 8px)}
+.conn i{position:absolute;top:50%;left:4px;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--teal);opacity:0}
+:is(.slide,.dslide).on .conn i{animation:travelx 2.4s linear infinite}
+:is(.slide,.dslide).on .conn i:nth-child(2){animation-delay:.8s}
+:is(.slide,.dslide).on .conn i:nth-child(3){animation-delay:1.6s}
+:is(.slide,.dslide).on .conn.c2 i{animation-delay:.4s}
+:is(.slide,.dslide).on .conn.c2 i:nth-child(2){animation-delay:1.2s}
+:is(.slide,.dslide).on .conn.c2 i:nth-child(3){animation-delay:2s}
+.conn i:nth-child(1){top:22%}.conn i:nth-child(3){top:78%}
+@keyframes travelx{0%{transform:translateX(0);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateX(34px);opacity:0}}
+.agent{flex:1;border:1px solid rgba(var(--arb),.55);background:linear-gradient(160deg,rgba(var(--arb),.13),rgba(45,212,191,.07) 70%);
+  padding:20px 20px 16px;display:flex;flex-direction:column;position:relative}
+.agent .k{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500;line-height:1.5}
+.agent .nm{font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.05;margin:8px 0 4px}
+.agent .one{font-size:12.5px;color:var(--dim);line-height:1.5;margin-bottom:6px}
+.agent ul{list-style:none;display:flex;flex-direction:column;flex:1;justify-content:space-evenly;margin-top:4px}
+.agent li{display:grid;grid-template-columns:22px 1fr;gap:8px;border-top:1px solid rgba(var(--arb),.22);padding-top:9px}
+.agent li .n{font-family:var(--serif);font-size:16px;color:var(--gold);line-height:1.2}
+.agent li b{display:block;font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:3px}
+.agent li span{font-size:11.5px;color:var(--dim);line-height:1.45;display:block}
+.blocks{flex:1;display:flex;flex-direction:column;gap:7px}
+.blk{flex:1;display:grid;grid-template-columns:168px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);padding:0 14px 0 16px;
+  border-left:2px solid var(--teal);cursor:pointer;transition:border-color .2s,background .2s}
+.blk:hover{background:rgba(45,212,191,.07)}
+.blk b{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2}
+.blk b small{display:block;font-family:var(--sans);font-weight:400;font-size:10.5px;color:var(--gray);letter-spacing:.02em;margin-top:3px}
+.blk span.d{font-size:11.5px;color:var(--dim);line-height:1.45}
+.ovfoot{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;font-size:11px;color:var(--gray)}
+.ovfoot b{font-weight:500;color:var(--dim);margin-right:4px;white-space:nowrap}
+.chip{border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:10.5px;color:var(--dim);white-space:nowrap}
+#s2 .src div,#s2 .agent,#s2 .blk,#s2 .ovfoot{opacity:0}
+:is(.slide,.dslide).on .src div{animation:fadein .45s ease both}
+:is(.slide,.dslide).on .src div:nth-child(1){animation-delay:.1s}:is(.slide,.dslide).on .src div:nth-child(2){animation-delay:.18s}
+:is(.slide,.dslide).on .src div:nth-child(3){animation-delay:.26s}:is(.slide,.dslide).on .src div:nth-child(4){animation-delay:.34s}
+:is(.slide,.dslide).on .src div:nth-child(5){animation-delay:.42s}
+:is(.slide,.dslide).on .agent{animation:sweep .8s cubic-bezier(.2,.75,.2,1) .7s both}
+:is(.slide,.dslide).on .blk{animation:fadein .45s ease both}
+:is(.slide,.dslide).on .blk:nth-child(1){animation-delay:1.4s}:is(.slide,.dslide).on .blk:nth-child(2){animation-delay:1.55s}
+:is(.slide,.dslide).on .blk:nth-child(3){animation-delay:1.7s}:is(.slide,.dslide).on .blk:nth-child(4){animation-delay:1.85s}
+:is(.slide,.dslide).on .blk:nth-child(5){animation-delay:2s}
+:is(.slide,.dslide).on .ovfoot{animation:fadein .5s ease 2.4s both}
+
+/* cards used by detail slides */
+.cards{display:grid;gap:16px;margin-top:24px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:1fr 1fr}
+.cd{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:16px 18px}
+.cd .n{font-family:var(--serif);font-size:20px;color:var(--gold);line-height:1;margin-bottom:8px}
+.cd h3{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.2;margin-bottom:9px}
+.cd p{font-size:12.5px;color:var(--dim);line-height:1.55}
+.cd p + p{margin-top:8px}
+.cd p b,.cd li b{color:var(--white);font-weight:500}
+.cd ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.cd li{font-size:12.5px;color:var(--dim);line-height:1.5;padding-left:14px;position:relative}
+.cd li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.cd.hi{border-color:rgba(var(--arb),.5);background:linear-gradient(140deg,rgba(var(--arb),.10),rgba(45,212,191,.05))}
+.cd .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.callout{margin-top:16px;border-left:3px solid var(--gold);padding:6px 0 6px 14px;font-size:13px;color:var(--dim);line-height:1.5}
+.callout b{color:var(--white);font-weight:500}
+.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+:is(.slide,.dslide).on .cards .cd{animation:fadein .45s ease both}
+:is(.slide,.dslide).on .cards .cd:nth-child(2){animation-delay:.12s}:is(.slide,.dslide).on .cards .cd:nth-child(3){animation-delay:.24s}
+:is(.slide,.dslide).on .cards .cd:nth-child(4){animation-delay:.36s}
+:is(.slide,.dslide).on .callout{animation:fadein .5s ease .7s both}
+
+/* 3 agentk */
+.adds{margin-top:16px;display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:18px;align-items:start;border-top:1px solid var(--line);padding-top:14px}
+.adds .t{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.3}
+.adds p{font-size:12px;color:var(--dim);line-height:1.5}
+.adds p b{display:block;color:var(--white);font-weight:500;margin-bottom:3px}
+
+/* 4 fpa */
+.split{display:grid;grid-template-columns:1fr 430px;gap:26px;margin-top:24px;flex:1;min-height:0}
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--serif);font-weight:700;font-size:19px;margin:6px 0 10px}
+.eq i{font-style:normal;color:var(--gray);font-family:var(--sans);font-weight:400;font-size:14px}
+.eq em{font-style:normal;color:var(--gold)}
+.eq small{display:block;font-family:var(--sans);font-weight:400;font-size:10px;color:var(--gray);letter-spacing:.04em}
+.curves{width:100%;height:74px;display:block;margin-top:6px}
+.curves path{fill:none;stroke-width:1.4}
+.stackv{display:flex;flex-direction:column;gap:14px}
+
+/* 5 cash */
+.axis{margin-top:22px;display:grid;grid-template-columns:120px 1.25fr 1.6fr;gap:4px}
+.axis div{padding:11px 14px;border:1px solid var(--line);background:var(--card)}
+.axis div.mid{border-color:rgba(var(--arb),.5);background:linear-gradient(90deg,rgba(var(--arb),.11),rgba(45,212,191,.05))}
+.axis i{font-style:normal;display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gray);margin-bottom:4px}
+.axis b{font-family:var(--serif);font-weight:700;font-size:15.5px;display:block;margin-bottom:3px}
+.axis span{font-size:11.5px;color:var(--dim);line-height:1.4;display:block}
+:is(.slide,.dslide).on .axis div{animation:sweep .7s cubic-bezier(.2,.75,.2,1) both}
+:is(.slide,.dslide).on .axis div:nth-child(2){animation-delay:.25s}:is(.slide,.dslide).on .axis div:nth-child(3){animation-delay:.5s}
+
+/* 6 deals: chain */
+.chain{display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px}
+.st{position:relative;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:11px 12px;margin-right:18px}
+.st:last-child{margin-right:0}
+.st::after{content:"";position:absolute;right:-18px;top:50%;width:18px;height:1px;background:repeating-linear-gradient(90deg,rgba(154,164,180,.55) 0 4px,transparent 4px 8px)}
+.st:last-child::after{display:none}
+.st i{font-style:normal;display:block;font-size:10px;letter-spacing:.1em;color:var(--teal);margin-bottom:4px}
+.st b{display:block;font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:4px}
+.st span{font-size:11px;color:var(--gray);line-height:1.4;display:block}
+.st.wb{border-color:rgba(var(--arb),.5);background:rgba(var(--arb),.08)}
+.st.wb i{color:var(--gold)}
+:is(.slide,.dslide).on .st{animation:fadein .4s ease both}
+:is(.slide,.dslide).on .st:nth-child(2){animation-delay:.12s}:is(.slide,.dslide).on .st:nth-child(3){animation-delay:.24s}:is(.slide,.dslide).on .st:nth-child(4){animation-delay:.36s}
+:is(.slide,.dslide).on .st:nth-child(5){animation-delay:.48s}:is(.slide,.dslide).on .st:nth-child(6){animation-delay:.6s}
+.chain.c5{grid-template-columns:repeat(5,1fr)}
+.st em{font-style:normal;display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.st em.you{color:var(--gold)} .st em.ag{color:var(--teal)} .st em.kp{color:var(--gray)}
+
+/* 7 custom */
+.pass{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);border:1px dashed rgba(var(--arb),.6);border-radius:6px;padding:7px 12px;background:rgba(var(--arb),.07)}
+.passrow{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:12px;color:var(--gray)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
+/* 9 together */
+.thread{display:grid;grid-template-columns:repeat(5,1fr);margin-top:26px}
+.adm{margin-top:22px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center}
+.adm .t{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.25}
+.adm .t small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--gray);margin-top:6px;line-height:1.45}
+
+/* 10 getting in */
+.mk .st8{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.mk .st8.p{color:var(--gray)}
+.price{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border:1px solid rgba(var(--arb),.5);border-radius:8px;padding:15px 20px;
+  background:linear-gradient(120deg,rgba(var(--arb),.11),rgba(45,212,191,.05))}
+.price .big{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.15}
+.price .big small{display:block;font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--gray);margin-top:5px}
+.price p{font-size:13px;color:var(--dim);line-height:1.55}
+:is(.slide,.dslide).on .price{animation:sweep .9s cubic-bezier(.2,.75,.2,1) .7s both}
+.foot{font-size:10.5px;color:var(--gray);margin-top:14px;line-height:1.5}
+
+/* 11 close */
+#s11{justify-content:center}
+#s11 h2{font-size:46px}
+#s11 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+#s11 .three div{border-top:1px solid var(--gold);padding-top:15px}
+#s11 .three b{font-family:var(--serif);font-weight:700;font-size:19px;display:block;margin-bottom:7px}
+#s11 .three p{font-size:14px;color:var(--gray);line-height:1.5}
+#s11 .cta{margin-top:46px;font-size:18px;color:var(--dim)}
+#s11 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--arb),.45)}
+#s11 .cta small{display:block;font-size:13px;color:var(--gray);margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+  #s1 .layer,#s2 .src div,#s2 .agent,#s2 .blk,#s2 .ovfoot{opacity:1}}
+@media print{#s1 .layer,#s2 .src div,#s2 .agent,#s2 .blk,#s2 .ovfoot{opacity:1!important;animation:none!important}}
+
+/* ── type scale for the detail slides: fill the 720px frame ── */
+.cd{padding:20px 22px}
+.cd h3{font-size:20px;margin-bottom:11px}
+.cd p,.cd li{font-size:14px;line-height:1.55}
+.cd ul{gap:11px}
+.cd .k{font-size:10.5px;margin-bottom:11px}
+.cards{margin-top:26px;gap:18px}
+.st{padding:14px 14px 15px}
+.st b{font-size:16.5px}
+.st span{font-size:12px;line-height:1.45}
+.st i,.st em{font-size:10.5px}
+.axis div{padding:14px 16px}
+.axis b{font-size:17px}
+.axis span{font-size:12.5px}
+.callout{font-size:14.5px;margin-top:22px;padding:8px 0 8px 16px}
+.adds{margin-top:22px;padding-top:18px}
+.adds .t{font-size:17px}
+.adds p{font-size:13.5px;line-height:1.55}
+.split .cd:first-child{display:flex;flex-direction:column}
+.split .cd:first-child ul{flex:1;justify-content:space-evenly}
+.split .cd:first-child li{font-size:15px}
+.stackv .cd p{font-size:13px}
+.adm{padding:20px 22px;margin-top:26px}
+.adm .chip,.cd .chip{font-size:12px;padding:5px 12px}
+.adm .chips{gap:9px}
+#s8 .cd p,#s8 .cd li{font-size:13.5px}
+#s10 .cd p{font-size:13.5px}
+:is(.slide,.dslide) > .cards{flex:1;min-height:0}
+:is(.slide,.dslide) > .cards .cd{display:flex;flex-direction:column}
+:is(.slide,.dslide) > .cards .cd ul{flex:1;justify-content:space-evenly}
+:is(.slide,.dslide) > .cards .cd > p:last-child{margin-bottom:auto}
+.nw{white-space:nowrap}
+#s5 .cd p{font-size:14.5px;line-height:1.6}
+#s10 .cards{flex:0 1 auto}
+#s10{justify-content:flex-start}
+#s10 .cd p{font-size:14.5px;line-height:1.6}
+#s10 .price{margin-top:22px;padding:20px 24px}
+#s10 .price p{font-size:14.5px}
+#s10 .foot{margin-top:auto}
+#s9 .st{padding:18px 16px 20px}
+#s9 .st span{font-size:13px}
+#s9 .adm{margin-top:30px}
+#s9 .callout{margin-top:30px}
+
+/* ── drawers ── */
+#drawer{position:absolute;inset:0;z-index:60;background:var(--bg);overflow:hidden;transform:translateX(102%);visibility:hidden;
+  transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s linear .55s;box-shadow:-30px 0 60px rgba(0,0,0,.45)}
+#drawer.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s}
+#dframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+.dslide{position:absolute;inset:0;padding:58px 76px 44px;display:none;flex-direction:column;z-index:1}
+.dslide.on{display:flex}
+#dclose{position:absolute;top:16px;right:18px;z-index:5;font:500 11.5px var(--sans);letter-spacing:.06em;color:var(--dim);cursor:pointer;
+  background:rgba(12,12,26,.8);border:1px solid rgba(var(--arb),.45);border-radius:18px;padding:7px 14px;transition:color .2s,border-color .2s}
+#dclose:hover{color:var(--gold);border-color:var(--gold)}
+body.light-mode #dclose{background:rgba(255,255,255,.85)}
+[data-drawer]{cursor:pointer}
+.st[data-drawer]:hover{border-color:rgba(45,212,191,.6)}
+@media print{#drawer{display:none}}
+
+/* ── overview as horizontal layers ── */
+#s2 h2{font-size:33px}
+.hl{margin-top:20px;flex:1;min-height:0;display:flex;flex-direction:column}
+.hrow{display:grid;grid-template-columns:178px 1fr;border:1px solid var(--line);background:var(--card);align-items:stretch}
+.hlab{padding:0 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);
+  font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2}
+.hlab small{display:block;font-family:var(--sans);font-weight:400;font-size:10.5px;color:var(--gray);margin-top:5px;line-height:1.35;letter-spacing:.02em}
+.hlab.big{font-size:30px}
+.hlab.big small{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:8px}
+.hbody{padding:0 16px;display:flex;align-items:center;min-width:0}
+.hrow.ac{flex:0 0 62px;margin-bottom:8px}
+.acb{gap:8px}
+.acb .chip i{font-style:normal;color:var(--teal);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-left:4px}
+.acb .acn{margin-left:auto;font-size:11.5px;color:var(--gray);white-space:nowrap;padding:0 14px}
+.hrow.bl{flex:1.55 1 0}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;align-items:stretch}
+.tile{border:1px solid var(--line);border-top:2px solid var(--teal);background:rgba(45,212,191,.045);padding:14px 14px 12px;display:flex;flex-direction:column;transition:background .2s}
+.tile:hover{background:rgba(45,212,191,.11)}
+.tile b{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.2;margin-bottom:8px}
+.tile span{font-size:12px;color:var(--dim);line-height:1.5}
+.tile .zoom{margin-top:auto;padding-top:8px}
+.hflow{position:relative;height:16px;margin-left:178px}
+.hflow i{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:var(--teal);opacity:0}
+.hflow i:nth-child(1){left:10%}.hflow i:nth-child(2){left:30%}.hflow i:nth-child(3){left:50%}.hflow i:nth-child(4){left:70%}.hflow i:nth-child(5){left:90%}
+.slide.on .hflow i{animation:travely 2.2s linear infinite}
+.slide.on .hflow i:nth-child(2){animation-delay:.45s}.slide.on .hflow i:nth-child(3){animation-delay:.9s}
+.slide.on .hflow i:nth-child(4){animation-delay:1.35s}.slide.on .hflow i:nth-child(5){animation-delay:1.8s}
+@keyframes travely{0%{transform:translateY(4px);opacity:0}20%{opacity:.9}80%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+.hrow.ag{flex:1 1 0;border-color:rgba(var(--arb),.55);background:linear-gradient(90deg,rgba(var(--arb),.13),rgba(45,212,191,.06) 75%)}
+.hrow.ag .hlab{border-right-color:rgba(var(--arb),.3)}
+.agb{gap:26px}
+.agb div{flex:1}
+.agb b{display:block;font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:5px}
+.agb span{font-size:12.5px;color:var(--dim);line-height:1.5;display:block}
+.hrow.sy{flex:0 0 58px}
+.sys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 10px}
+.sys div{text-align:center;font-family:var(--serif);font-weight:700;font-size:14px;border:1px solid var(--line);padding:9px 6px}
+#s2 .hrow,#s2 .hflow{opacity:0}
+.slide.on .hrow,.slide.on .hflow{animation:rise .5s cubic-bezier(.4,0,.2,1) both}
+.slide.on .hrow.sy{animation-delay:.1s}.slide.on .hflow:nth-of-type(5){animation-delay:.3s}
+.slide.on .hrow.ag{animation-delay:.45s}.slide.on .hflow:nth-of-type(3){animation-delay:.7s}
+.slide.on .hrow.bl{animation-delay:.85s}.slide.on .hrow.ac{animation-delay:1.25s}
+@media (prefers-reduced-motion:reduce){#s2 .hrow,#s2 .hflow{opacity:1}}
+@media print{#s2 .hrow,#s2 .hflow{opacity:1!important;animation:none!important}}
+.layer[data-drawer]:hover{border-color:rgba(45,212,191,.6)}
+.slide.on .layers .layer:nth-child(4){animation-delay:.05s}.slide.on .layers .layer:nth-child(3){animation-delay:.25s}
+.slide.on .layers .layer:nth-child(2){animation-delay:.45s}.slide.on .layers .layer:nth-child(1){animation-delay:.65s}
+
+/* AgentK on top */
+.hrow.ag{flex:1.05 1 0}
+.agb{gap:22px}
+.agb .reads{flex:0 0 250px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.agb .reads em{font-style:normal;flex:0 0 100%;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.hflow.dn i{top:0;bottom:auto}
+.slide.on .hflow.dn i{animation-name:travelyd}
+@keyframes travelyd{0%{transform:translateY(-2px);opacity:0}20%{opacity:.9}80%{opacity:.9}100%{transform:translateY(14px);opacity:0}}
+.hrow.ac{margin-bottom:0;margin-top:8px;flex:0 0 66px}
+.slide.on .hrow.ag{animation-delay:.1s}.slide.on .hflow.dn{animation-delay:.4s}.slide.on .hrow.bl{animation-delay:.6s}.slide.on .hrow.ac{animation-delay:1s}
+.slide.on .layers .layer:nth-child(1){animation-delay:.05s}.slide.on .layers .layer:nth-child(2){animation-delay:.25s}.slide.on .layers .layer:nth-child(3){animation-delay:.45s}
+
+/* academy aligned under the blocks */
+.hrow.ac{flex:0 0 104px}
+.acg{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr auto;gap:6px 8px;padding:8px 10px;align-items:stretch}
+.acell{border:1px solid var(--line);border-top:2px solid rgba(45,212,191,.55);padding:7px 14px;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;min-width:0}
+.acell.none{border:1px dashed var(--line);border-top:1px dashed var(--line);opacity:.5}
+.acell b{font-family:var(--serif);font-weight:700;font-size:14px;white-space:nowrap}
+.acell i,.aspan i{font-style:normal;color:var(--teal);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.acell small{flex:0 0 100%;font-size:10px;color:var(--gray);white-space:nowrap}
+.aspan{grid-column:1 / -1;display:flex;align-items:center;gap:26px;font-size:11.5px;color:var(--gray);padding:0 6px}
+.aspan b{color:var(--dim);font-weight:500}
+.aspan .zoom{margin-left:auto}
+.hrow.ac{flex:0 0 112px}
+.acell{flex-wrap:wrap;align-content:center;row-gap:3px;padding:6px 14px}
+.acell small{font-size:9.5px}
+
+/* ── theme toggle: visible on every slide and in every drawer ── */
+.nav{opacity:.85}
+.nav button{font-size:17px;padding:4px 5px}
+#dtheme{position:absolute;top:16px;right:132px;z-index:5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;
+  color:var(--dim);background:rgba(12,12,26,.8);border:1px solid rgba(var(--arb),.45);transition:color .2s,border-color .2s}
+#dtheme:hover{color:var(--gold);border-color:var(--gold)}
+body,#stage,.slide,.dslide,#drawer,.hrow,.tile,.cd,.st,.layer,.acell{transition-property:background-color,border-color,color;transition-duration:.45s}
+.slide{transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s cubic-bezier(.4,0,.2,1),filter .7s,background-color .45s}
+#drawer{transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s linear .55s,background-color .45s}
+#drawer.open{transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s,background-color .45s}
+/* light mode: nothing light-on-light */
+body.light-mode #dclose,body.light-mode #dtheme{background:rgba(255,255,255,.9);color:#12131a;border-color:rgba(15,28,58,.4)}
+body.light-mode .nav{border-color:rgba(18,19,26,.25)}
+body.light-mode .nav .dot2{background:rgba(18,19,26,.3)}
+body.light-mode .nav .dot2.active{background:#0f1c3a}
+body.light-mode .nav button{color:#12131a}
+body.light-mode .tile{background:rgba(26,138,90,.05)}
+body.light-mode .tile:hover{background:rgba(26,138,90,.12)}
+body.light-mode .hrow.ag{background:linear-gradient(90deg,rgba(15,28,58,.10),rgba(26,138,90,.07) 75%)}
+body.light-mode .chip{border-color:rgba(18,19,26,.22)}
+body.light-mode #drawer{box-shadow:-30px 0 60px rgba(18,19,26,.18)}
+body.light-mode .conn::before,body.light-mode .st::after{background:repeating-linear-gradient(90deg,rgba(18,19,26,.4) 0 4px,transparent 4px 8px)}
+
+/* blocks: off the shelf vs yours */
+#s2 h2{font-size:30px}
+.tiles{grid-template-rows:auto 1fr;gap:6px 8px;padding:8px 10px 10px}
+.tgrp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:2px 2px 3px;border-bottom:1px solid}
+.tgrp.shelf{grid-column:1 / span 3;color:var(--teal);border-color:rgba(45,212,191,.45)}
+.tgrp.own{grid-column:4 / span 2;color:var(--gold);border-color:rgba(var(--arb),.5)}
+.tile{border-top:1px solid var(--line)}
+.tile.own{background:rgba(var(--arb),.05)}
+.tile.own:hover{background:rgba(var(--arb),.11)}
+body.light-mode .tile.own{background:rgba(15,28,58,.045)}
+.layer .name small + small{margin-top:2px}
+
+/* light mode on the app's own palette */
+body.light-mode #drawer{background:linear-gradient(145deg,#f4f0fa 0%,#eef3fb 35%,#eff6f8 60%,#f0f8f4 100%)}
+body.light-mode #dframe{background:transparent}
+body.light-mode .layer.us,body.light-mode .hrow.ag,body.light-mode .cd.hi,body.light-mode .price,body.light-mode .axis div.mid{background:linear-gradient(120deg,rgba(15,28,58,.09),rgba(26,138,90,.06))}
+body.light-mode .tag{border-color:rgba(26,138,90,.5)}
+
+#s2 h2{font-size:34px}
+
+/* roadmap label */
+.rm{display:inline-block;font-family:var(--sans);font-style:normal;font-weight:500;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--coral);border:1px solid var(--coral);border-radius:20px;padding:2px 8px;margin-left:10px;vertical-align:middle;line-height:1.4}
+.tile b .rm{display:table;margin:7px 0 0}
+.hlab.big .rm{display:table;margin:8px 0 0}
+.tag.rmt{color:var(--coral);border-color:var(--coral)}
+body.light-mode .tag.rmt{border-color:var(--coral)}
+.hlab.big .rm{display:inline-block;align-self:flex-start;margin:8px 0 0}
+.rm,.tag.rmt,body.light-mode .tag.rmt{color:var(--dim);border-color:var(--gray)}
+
+/* Buy → Build gradient across the blocks */
+.bb{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.06em;color:var(--gray);padding:1px 2px 2px}
+.bb b{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:0;margin:0 6px}
+.bb .buy b{color:var(--teal);margin-left:0}
+.bb .build b{color:var(--gold);margin-right:0}
+.bbar{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 30%,var(--gold) 80%,var(--gold) 100%)}
+.tile,.tile.own{--c:color-mix(in srgb,var(--teal) var(--m),var(--gold));border-top:2px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent)}
+.tile:hover,.tile.own:hover{background:color-mix(in srgb,var(--c) 13%,transparent)}
+body.light-mode .tile,body.light-mode .tile.own{background:color-mix(in srgb,var(--c) 6%,rgba(255,255,255,.6))}
+.tile .zoom{color:var(--c)}
+
+/* paradigm first + stage rail on the left */
+.para{display:flex;align-items:baseline;gap:26px}
+#s2 .para h2{font-size:40px;white-space:nowrap}
+.para p{font-size:16px;color:var(--dim);line-height:1.45}
+.hl{margin-top:18px}
+.hrow{grid-template-columns:108px 158px 1fr}
+.stage{display:flex;flex-direction:column;justify-content:center;padding:0 12px 0 14px;border-right:1px solid var(--line);
+  font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.15;color:var(--white);background:rgba(var(--arb),.05)}
+.stage i{font-style:normal;font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.hrow.ag .stage{border-right-color:rgba(var(--arb),.3);background:rgba(var(--arb),.10)}
+.hlab{padding:0 12px;font-size:16px}
+.hlab.big{font-size:27px}
+.hlab.big small{font-size:9px;letter-spacing:.1em}
+.hflow{margin-left:266px}
+.tile{padding:12px 12px 10px}
+.tile b{font-size:17px}
+.tile span{font-size:11.5px}
+.agb{gap:18px}
+.agb .reads{flex:0 0 232px}
+.acell{padding:6px 12px}
+.layer .name em{display:block;font-style:normal;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+#s1 h1{font-size:60px}
+
+/* ── overview as a quadrant: stages down, Buy | Build across ── */
+.quad{margin-top:16px;flex:1;min-height:0;display:grid;grid-template-columns:150px 3fr 2fr;grid-template-rows:auto 1fr 1.55fr auto auto;gap:0;
+  border:1px solid var(--line);background:var(--card)}
+.quad > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.quad > .build,.quad > .span,.quad > .qfoot{border-right:0}
+.quad > .qfoot{border-bottom:0}
+.qcorner{background:transparent}
+.qhead{display:flex;align-items:baseline;gap:10px;padding:9px 16px 8px}
+.qhead b{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1}
+.qhead span{font-size:11.5px;color:var(--gray);letter-spacing:.03em}
+.qhead.buy{border-bottom:3px solid var(--teal);background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.qhead.buy b{color:var(--teal)}
+.qhead.build{border-bottom:3px solid var(--gold);background:rgba(var(--arb),.07)}
+.qhead.build b{color:var(--gold)}
+.qlab{display:flex;flex-direction:column;justify-content:center;padding:0 14px;background:rgba(var(--arb),.04)}
+.qlab i{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:500;margin-bottom:5px}
+.qlab b{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.15}
+.qlab span{font-size:11px;color:var(--gray);margin-top:6px;line-height:1.4}
+.qlab .rm{margin:5px 0 0;display:table;font-style:normal}
+.qlab.ag{background:rgba(var(--arb),.11)}
+.qcell{padding:10px;display:grid;gap:8px;align-items:stretch;cursor:default}
+.qcell.g3{grid-template-columns:repeat(3,1fr)}
+.qcell.g2{grid-template-columns:repeat(2,1fr)}
+.qcell.buy{background:color-mix(in srgb,var(--teal) 3%,transparent)}
+.qcell.build{background:rgba(var(--arb),.03)}
+.qcell.buy .tile{--c:var(--teal)}
+.qcell.build .tile{--c:var(--gold)}
+.qcell.span{grid-column:2 / 4;grid-template-columns:auto 1fr 1fr 236px auto;gap:20px;align-items:center;padding:0 16px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(var(--arb),.12),rgba(45,212,191,.06) 80%)}
+.qcell.span b{display:block;font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:5px}
+.qcell.span span{font-size:12.5px;color:var(--dim);line-height:1.5}
+.agk{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.1}
+.agk small{display:block;font-family:var(--sans);font-weight:500;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;max-width:130px;line-height:1.4}
+.qcell.span .reads{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qcell.span .reads em{font-style:normal;flex:0 0 100%;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.qcell.span .chip{font-size:10.5px;color:var(--dim)}
+.qcell.ac{padding:8px 10px;cursor:pointer}
+.qcell.buy .acell:not(.none){border-top-color:var(--teal)}
+.qcell.build .acell:not(.none){border-top-color:var(--gold)}
+.qfoot{grid-column:2 / 4;display:flex;align-items:center;gap:26px;font-size:11.5px;color:var(--gray);padding:6px 16px;cursor:pointer}
+.qfoot b{color:var(--dim);font-weight:500}
+.qfoot i{font-style:normal;color:var(--teal);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.qfoot .zoom{margin-left:auto}
+.quad > .qlab:nth-last-of-type(1){border-bottom:0}
+body.light-mode .qcell.span{background:linear-gradient(90deg,rgba(15,28,58,.10),rgba(26,138,90,.06) 80%)}
+#s2 .quad{opacity:0}
+.slide.on .quad{animation:fadein .6s ease .15s both}
+.slide.on .quad .tile{animation:fadein .45s ease both}
+.slide.on .qcell.buy .tile:nth-child(1){animation-delay:.5s}.slide.on .qcell.buy .tile:nth-child(2){animation-delay:.62s}.slide.on .qcell.buy .tile:nth-child(3){animation-delay:.74s}
+.slide.on .qcell.build .tile:nth-child(1){animation-delay:.9s}.slide.on .qcell.build .tile:nth-child(2){animation-delay:1.02s}
+@media (prefers-reduced-motion:reduce){#s2 .quad{opacity:1}}
+@media print{#s2 .quad{opacity:1!important;animation:none!important}}
+.quad > .qlab:last-of-type{grid-row:span 2;border-bottom:0}
+.qlab.lrn{grid-row:4 / 6;border-bottom:0}
+
+/* ── market quadrants and the zoom between them ── */
+.slide.zooming.above{transform:scale(3.2);transform-origin:var(--zo);opacity:0;filter:blur(3px)}
+.slide.zooming{transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .6s ease .12s,filter .75s}
+#m1 h2,#m2 h2{font-size:32px}
+.mx{flex:1;min-height:0;margin-top:20px;display:grid;grid-template-columns:64px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:0;position:relative}
+.mx.ax{grid-template-rows:auto 1fr 1fr auto}
+.mxh{padding:0 6px 10px;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+.mxh i{font-style:normal;color:var(--white);font-weight:700}
+.mxh.hot{color:var(--gold)}
+.mxr{display:flex;align-items:center;justify-content:center}
+.mxr span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500;text-align:center}
+.mxr span i{font-style:normal;color:var(--white);font-weight:700}
+.mxr small{display:block;font-size:10px;letter-spacing:.14em;color:var(--teal);margin-top:0;margin-right:6px}
+.mxq{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 34px;margin:-1px 0 0 -1px;position:relative}
+.mxq b{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.2;margin-bottom:10px}
+.mxq p{font-size:14.5px;color:var(--dim);line-height:1.5;max-width:38ch}
+.mxq .zoom{position:absolute;right:16px;bottom:12px}
+.mxq.hot{border-color:rgba(var(--arb),.55);background:linear-gradient(160deg,rgba(var(--arb),.10),rgba(45,212,191,.05));cursor:pointer;z-index:1}
+.mxq.us{border-color:var(--gold);background:rgba(var(--arb),.16);cursor:pointer;z-index:1}
+.mxq.us b{color:var(--gold);font-size:28px}
+body.light-mode .mxq.us{background:rgba(15,28,58,.10)}
+.mxx{grid-column:2 / 4;text-align:center;font-size:11.5px;color:var(--gray);padding-top:9px}
+.mxf{margin-top:6px;text-align:center}
+#m1 .mxq,#m2 .mxq{opacity:0}
+.slide.on .mxq{animation:fadein .45s ease both}
+.slide.on .mx > .mxq:nth-of-type(5){animation-delay:.1s}
+.slide.on .mx > .mxq:nth-of-type(6){animation-delay:.25s}
+.slide.on .mx > .mxq:nth-of-type(8){animation-delay:.4s}
+.slide.on .mx > .mxq:nth-of-type(9){animation-delay:.6s}
+@media (prefers-reduced-motion:reduce){#m1 .mxq,#m2 .mxq{opacity:1}}
+@media print{#m1 .mxq,#m2 .mxq{opacity:1!important;animation:none!important}}
+
+/* ── light mode: colour from the aurora (violet and green), the mark stays navy ── */
+body.light-mode{--arb:83,74,183;--acc:#534ab7}
+body.light-mode .eyebrow,body.light-mode .zoom,body.light-mode .qlab i,body.light-mode .agk small,body.light-mode .layer .name em,
+body.light-mode .mxh.hot,body.light-mode .qhead.build b,body.light-mode .cd .n,body.light-mode .st em.you,body.light-mode .st.wb i{color:var(--acc)}
+body.light-mode .qhead.build{border-bottom-color:var(--acc);background:rgba(83,74,183,.08)}
+body.light-mode .qcell.build .tile{--c:var(--acc)}
+body.light-mode .qcell.build .acell:not(.none){border-top-color:var(--acc)}
+body.light-mode .qcell.build{background:rgba(83,74,183,.035)}
+body.light-mode .qhead.buy{background:rgba(26,138,90,.09)}
+body.light-mode .qlab{background:rgba(83,74,183,.05)}
+body.light-mode .qlab.ag{background:rgba(83,74,183,.13)}
+body.light-mode .layer.us,body.light-mode .cd.hi,body.light-mode .price,body.light-mode .axis div.mid,body.light-mode .qcell.span,body.light-mode .mxq.hot{
+  background:linear-gradient(120deg,rgba(83,74,183,.14),rgba(54,214,160,.16));border-color:rgba(83,74,183,.5)}
+body.light-mode .mxq.us{background:linear-gradient(120deg,rgba(83,74,183,.24),rgba(54,214,160,.22));border-color:var(--acc)}
+body.light-mode .mxq.us b{color:var(--acc)}
+body.light-mode .st.wb{background:rgba(83,74,183,.08);border-color:rgba(83,74,183,.5)}
+body.light-mode .callout{border-left-color:var(--acc)}
+body.light-mode #bar{background:linear-gradient(90deg,#1a8a5a,#534ab7)}
+body.light-mode #s11 .three div{border-top-color:var(--acc)}
+body.light-mode #dclose,body.light-mode #dtheme{border-color:rgba(83,74,183,.45)}
+body.light-mode .nav .dot2.active{background:var(--acc)}
+body.light-mode .tile .zoom{color:var(--c)}
+
+/* Extract is neither Buy nor Build: neutral grey in both themes */
+.qlab,.qlab.ag,body.light-mode .qlab,body.light-mode .qlab.ag{background:rgba(154,164,180,.07)}
+.qlab.ag,body.light-mode .qlab.ag{background:rgba(154,164,180,.16)}
+.qlab i,body.light-mode .qlab i{color:var(--gray)}
+.qcell.span,body.light-mode .qcell.span{background:rgba(154,164,180,.11);border-color:var(--line)}
+.agk small,body.light-mode .agk small{color:var(--gray)}
+.qcell.span .zoom,body.light-mode .qcell.span .zoom{color:var(--dim)}
+.qfoot .zoom,body.light-mode .qfoot .zoom{color:var(--dim)}
+
+.quad{grid-template-rows:1fr auto 1.55fr auto auto}
+.qcorner{background:rgba(154,164,180,.07)}
+
+/* custom drawer: the Builder Pass video */
+.vsplit{flex:1;min-height:0;margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:stretch}
+.vwrap{height:100%;aspect-ratio:854/720;max-height:486px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;align-self:center}
+.vwrap video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vsteps{list-style:none;display:flex;flex-direction:column;justify-content:space-evenly}
+.vsteps li{border-top:1px solid var(--line);padding-top:9px}
+.vsteps li:first-child{border-top:0;padding-top:0}
+.vsteps em{font-style:normal;display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.vsteps em.you{color:var(--gold)} .vsteps em.ag{color:var(--teal)} .vsteps em.kp{color:var(--gray)}
+body.light-mode .vsteps em.you{color:var(--acc)}
+.vsteps b{font-family:var(--serif);font-weight:700;font-size:17px;display:block;margin-bottom:3px}
+.vsteps span{font-size:13px;color:var(--dim);line-height:1.5}
+#s7 h2{font-size:31px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<div class="aurora"><svg viewBox="0 0 1680 132" xmlns="http://www.w3.org/2000/svg">
+  <polyline class="rib r0" points="-40,34.6 -32,36.8 -24,39.8 -16,43.5 -8,47.6 0,52.0 8,56.4 16,60.5 24,64.2 32,67.2 40,69.4 48,70.7 56,71.2 64,70.8 72,69.7 80,68.0 88,65.9 96,63.6 104,61.3 112,59.2 120,57.2 128,55.6 136,54.3 144,53.4 152,52.6 160,52.0 168,51.4 176,50.6 184,49.7 192,48.4 200,46.8 208,44.8 216,42.7 224,40.4 232,38.1 240,36.0 248,34.3 256,33.2 264,32.8 272,33.3 280,34.6 288,36.8 296,39.8 304,43.5 312,47.6 320,52.0 328,56.4 336,60.5 344,64.2 352,67.2 360,69.4 368,70.7 376,71.2 384,70.8 392,69.7 400,68.0 408,65.9 416,63.6 424,61.3 432,59.2 440,57.2 448,55.6 456,54.3 464,53.4 472,52.6 480,52.0 488,51.4 496,50.6 504,49.7 512,48.4 520,46.8 528,44.8 536,42.7 544,40.4 552,38.1 560,36.0 568,34.3 576,33.2 584,32.8 592,33.3 600,34.6 608,36.8 616,39.8 624,43.5 632,47.6 640,52.0 648,56.4 656,60.5 664,64.2 672,67.2 680,69.4 688,70.7 696,71.2 704,70.8 712,69.7 720,68.0 728,65.9 736,63.6 744,61.3 752,59.2 760,57.2 768,55.6 776,54.3 784,53.4 792,52.6 800,52.0 808,51.4 816,50.6 824,49.7 832,48.4 840,46.8 848,44.8 856,42.7 864,40.4 872,38.1 880,36.0 888,34.3 896,33.2 904,32.8 912,33.3 920,34.6 928,36.8 936,39.8 944,43.5 952,47.6 960,52.0 968,56.4 976,60.5 984,64.2 992,67.2 1000,69.4 1008,70.7 1016,71.2 1024,70.8 1032,69.7 1040,68.0 1048,65.9 1056,63.6 1064,61.3 1072,59.2 1080,57.2 1088,55.6 1096,54.3 1104,53.4 1112,52.6 1120,52.0 1128,51.4 1136,50.6 1144,49.7 1152,48.4 1160,46.8 1168,44.8 1176,42.7 1184,40.4 1192,38.1 1200,36.0 1208,34.3 1216,33.2 1224,32.8 1232,33.3 1240,34.6 1248,36.8 1256,39.8 1264,43.5 1272,47.6 1280,52.0 1288,56.4 1296,60.5 1304,64.2 1312,67.2 1320,69.4 1328,70.7 1336,71.2 1344,70.8 1352,69.7 1360,68.0 1368,65.9 1376,63.6 1384,61.3 1392,59.2 1400,57.2 1408,55.6 1416,54.3 1424,53.4 1432,52.6 1440,52.0 1448,51.4 1456,50.6 1464,49.7 1472,48.4 1480,46.8 1488,44.8 1496,42.7 1504,40.4 1512,38.1 1520,36.0 1528,34.3 1536,33.2 1544,32.8 1552,33.3 1560,34.6 1568,36.8 1576,39.8 1584,43.5 1592,47.6 1600,52.0 1608,56.4 1616,60.5 1624,64.2 1632,67.2 1640,69.4 1648,70.7 1656,71.2 1664,70.8 1672,69.7 1680,68.0" fill="none" stroke="#c5b358" stroke-width="14" stroke-linecap="round"/>
+<polyline class="rib r1" points="-40,80.9 -32,85.8 -24,89.8 -16,92.6 -8,94.2 0,94.5 8,93.5 16,91.5 24,88.6 32,85.0 40,81.1 48,77.1 56,73.3 64,69.8 72,66.9 80,64.6 88,62.8 96,61.5 104,60.6 112,59.9 120,59.2 128,58.4 136,57.4 144,56.0 152,54.2 160,52.1 168,49.8 176,47.5 184,45.4 192,43.8 200,42.8 208,42.6 216,43.5 224,45.6 232,48.7 240,52.8 248,57.8 256,63.4 264,69.4 272,75.3 280,80.9 288,85.8 296,89.8 304,92.6 312,94.2 320,94.5 328,93.5 336,91.5 344,88.6 352,85.0 360,81.1 368,77.1 376,73.3 384,69.8 392,66.9 400,64.6 408,62.8 416,61.5 424,60.6 432,59.9 440,59.2 448,58.4 456,57.4 464,56.0 472,54.2 480,52.1 488,49.8 496,47.5 504,45.4 512,43.8 520,42.8 528,42.6 536,43.5 544,45.6 552,48.7 560,52.8 568,57.8 576,63.4 584,69.4 592,75.3 600,80.9 608,85.8 616,89.8 624,92.6 632,94.2 640,94.5 648,93.5 656,91.5 664,88.6 672,85.0 680,81.1 688,77.1 696,73.3 704,69.8 712,66.9 720,64.6 728,62.8 736,61.5 744,60.6 752,59.9 760,59.2 768,58.4 776,57.4 784,56.0 792,54.2 800,52.1 808,49.8 816,47.5 824,45.4 832,43.8 840,42.8 848,42.6 856,43.5 864,45.6 872,48.7 880,52.8 888,57.8 896,63.4 904,69.4 912,75.3 920,80.9 928,85.8 936,89.8 944,92.6 952,94.2 960,94.5 968,93.5 976,91.5 984,88.6 992,85.0 1000,81.1 1008,77.1 1016,73.3 1024,69.8 1032,66.9 1040,64.6 1048,62.8 1056,61.5 1064,60.6 1072,59.9 1080,59.2 1088,58.4 1096,57.4 1104,56.0 1112,54.2 1120,52.1 1128,49.8 1136,47.5 1144,45.4 1152,43.8 1160,42.8 1168,42.6 1176,43.5 1184,45.6 1192,48.7 1200,52.8 1208,57.8 1216,63.4 1224,69.4 1232,75.3 1240,80.9 1248,85.8 1256,89.8 1264,92.6 1272,94.2 1280,94.5 1288,93.5 1296,91.5 1304,88.6 1312,85.0 1320,81.1 1328,77.1 1336,73.3 1344,69.8 1352,66.9 1360,64.6 1368,62.8 1376,61.5 1384,60.6 1392,59.9 1400,59.2 1408,58.4 1416,57.4 1424,56.0 1432,54.2 1440,52.1 1448,49.8 1456,47.5 1464,45.4 1472,43.8 1480,42.8 1488,42.6 1496,43.5 1504,45.6 1512,48.7 1520,52.8 1528,57.8 1536,63.4 1544,69.4 1552,75.3 1560,80.9 1568,85.8 1576,89.8 1584,92.6 1592,94.2 1600,94.5 1608,93.5 1616,91.5 1624,88.6 1632,85.0 1640,81.1 1648,77.1 1656,73.3 1664,69.8 1672,66.9 1680,64.6" fill="none" stroke="#36d6a0" stroke-width="16" stroke-linecap="round"/>
+<polyline class="rib r2" points="-40,84.5 -32,82.4 -24,79.5 -16,76.0 -8,72.2 0,68.2 8,64.4 16,60.9 24,57.9 32,55.5 40,53.6 48,52.4 56,51.6 64,51.1 72,50.9 80,50.6 88,50.3 96,49.7 104,48.9 112,47.8 120,46.5 128,45.2 136,43.9 144,43.0 152,42.4 160,42.5 168,43.4 176,45.1 184,47.7 192,51.2 200,55.3 208,60.0 216,64.9 224,69.9 232,74.5 240,78.7 248,82.0 256,84.3 264,85.5 272,85.6 280,84.5 288,82.4 296,79.5 304,76.0 312,72.2 320,68.2 328,64.4 336,60.9 344,57.9 352,55.5 360,53.6 368,52.4 376,51.6 384,51.1 392,50.9 400,50.6 408,50.3 416,49.7 424,48.9 432,47.8 440,46.5 448,45.2 456,43.9 464,43.0 472,42.4 480,42.5 488,43.4 496,45.1 504,47.7 512,51.2 520,55.3 528,60.0 536,64.9 544,69.9 552,74.5 560,78.7 568,82.0 576,84.3 584,85.5 592,85.6 600,84.5 608,82.4 616,79.5 624,76.0 632,72.2 640,68.2 648,64.4 656,60.9 664,57.9 672,55.5 680,53.6 688,52.4 696,51.6 704,51.1 712,50.9 720,50.6 728,50.3 736,49.7 744,48.9 752,47.8 760,46.5 768,45.2 776,43.9 784,43.0 792,42.4 800,42.5 808,43.4 816,45.1 824,47.7 832,51.2 840,55.3 848,60.0 856,64.9 864,69.9 872,74.5 880,78.7 888,82.0 896,84.3 904,85.5 912,85.6 920,84.5 928,82.4 936,79.5 944,76.0 952,72.2 960,68.2 968,64.4 976,60.9 984,57.9 992,55.5 1000,53.6 1008,52.4 1016,51.6 1024,51.1 1032,50.9 1040,50.6 1048,50.3 1056,49.7 1064,48.9 1072,47.8 1080,46.5 1088,45.2 1096,43.9 1104,43.0 1112,42.4 1120,42.5 1128,43.4 1136,45.1 1144,47.7 1152,51.2 1160,55.3 1168,60.0 1176,64.9 1184,69.9 1192,74.5 1200,78.7 1208,82.0 1216,84.3 1224,85.5 1232,85.6 1240,84.5 1248,82.4 1256,79.5 1264,76.0 1272,72.2 1280,68.2 1288,64.4 1296,60.9 1304,57.9 1312,55.5 1320,53.6 1328,52.4 1336,51.6 1344,51.1 1352,50.9 1360,50.6 1368,50.3 1376,49.7 1384,48.9 1392,47.8 1400,46.5 1408,45.2 1416,43.9 1424,43.0 1432,42.4 1440,42.5 1448,43.4 1456,45.1 1464,47.7 1472,51.2 1480,55.3 1488,60.0 1496,64.9 1504,69.9 1512,74.5 1520,78.7 1528,82.0 1536,84.3 1544,85.5 1552,85.6 1560,84.5 1568,82.4 1576,79.5 1584,76.0 1592,72.2 1600,68.2 1608,64.4 1616,60.9 1624,57.9 1632,55.5 1640,53.6 1648,52.4 1656,51.6 1664,51.1 1672,50.9 1680,50.6" fill="none" stroke="#534ab7" stroke-width="18" stroke-linecap="round"/>
+<polyline class="rib r3" points="-40,73.8 -32,69.1 -24,65.2 -16,62.2 -8,60.1 0,58.8 8,58.3 16,58.2 24,58.5 32,58.9 40,59.2 48,59.3 56,59.1 64,58.6 72,57.9 80,57.0 88,56.3 96,55.9 104,55.9 112,56.7 120,58.4 128,61.0 136,64.6 144,69.1 152,74.3 160,80.1 168,86.0 176,91.7 184,96.9 192,101.3 200,104.6 208,106.6 216,107.1 224,106.1 232,103.7 240,100.1 248,95.5 256,90.2 264,84.6 272,79.1 280,73.8 288,69.1 296,65.2 304,62.2 312,60.1 320,58.8 328,58.3 336,58.2 344,58.5 352,58.9 360,59.2 368,59.3 376,59.1 384,58.6 392,57.9 400,57.0 408,56.3 416,55.9 424,55.9 432,56.7 440,58.4 448,61.0 456,64.6 464,69.1 472,74.3 480,80.1 488,86.0 496,91.7 504,96.9 512,101.3 520,104.6 528,106.6 536,107.1 544,106.1 552,103.7 560,100.1 568,95.5 576,90.2 584,84.6 592,79.1 600,73.8 608,69.1 616,65.2 624,62.2 632,60.1 640,58.8 648,58.3 656,58.2 664,58.5 672,58.9 680,59.2 688,59.3 696,59.1 704,58.6 712,57.9 720,57.0 728,56.3 736,55.9 744,55.9 752,56.7 760,58.4 768,61.0 776,64.6 784,69.1 792,74.3 800,80.1 808,86.0 816,91.7 824,96.9 832,101.3 840,104.6 848,106.6 856,107.1 864,106.1 872,103.7 880,100.1 888,95.5 896,90.2 904,84.6 912,79.1 920,73.8 928,69.1 936,65.2 944,62.2 952,60.1 960,58.8 968,58.3 976,58.2 984,58.5 992,58.9 1000,59.2 1008,59.3 1016,59.1 1024,58.6 1032,57.9 1040,57.0 1048,56.3 1056,55.9 1064,55.9 1072,56.7 1080,58.4 1088,61.0 1096,64.6 1104,69.1 1112,74.3 1120,80.1 1128,86.0 1136,91.7 1144,96.9 1152,101.3 1160,104.6 1168,106.6 1176,107.1 1184,106.1 1192,103.7 1200,100.1 1208,95.5 1216,90.2 1224,84.6 1232,79.1 1240,73.8 1248,69.1 1256,65.2 1264,62.2 1272,60.1 1280,58.8 1288,58.3 1296,58.2 1304,58.5 1312,58.9 1320,59.2 1328,59.3 1336,59.1 1344,58.6 1352,57.9 1360,57.0 1368,56.3 1376,55.9 1384,55.9 1392,56.7 1400,58.4 1408,61.0 1416,64.6 1424,69.1 1432,74.3 1440,80.1 1448,86.0 1456,91.7 1464,96.9 1472,101.3 1480,104.6 1488,106.6 1496,107.1 1504,106.1 1512,103.7 1520,100.1 1528,95.5 1536,90.2 1544,84.6 1552,79.1 1560,73.8 1568,69.1 1576,65.2 1584,62.2 1592,60.1 1600,58.8 1608,58.3 1616,58.2 1624,58.5 1632,58.9 1640,59.2 1648,59.3 1656,59.1 1664,58.6 1672,57.9 1680,57.0" fill="none" stroke="#e6007e" stroke-width="12" stroke-linecap="round"/>
+  </svg></div>
+
+  <!-- 1 -->
+    <!-- 1 cover -->
+  <section class="slide on" id="s1">
+    <div class="titlegrid">
+      <div class="tleft">
+        <div class="bigmark" role="img" aria-label="K-φ"><i class="glow"></i><i></i></div>
+        <h1>Buy and Build.</h1>
+        <p class="sub">FP&amp;A and treasury, on one platform. Extend it with your own logic.</p>
+      </div>
+      <div class="tright">
+        <div class="layers">
+          <div class="layer us" data-drawer="agentk"><div class="name"><em>1 · Extract</em>AgentK<i class="rm">Roadmap</i><small>Data extraction &amp; context management</small></div>
+            <div class="note">Reads your finance systems: ERP, banks, TMS, EPM, spreadsheets</div></div>
+          <div class="layer"><div class="name"><em>2 · Build &amp; deploy</em>Building blocks<small>Buy: FP&amp;A · Cash management · Deal capture</small><small>Build: a custom build · Excel</small></div>
+            <div class="note">One engine, one set of numbers</div></div>
+          <div class="layer" data-drawer="academy"><div class="name"><em>3 · Learn</em>Academy<small>Free courses and credentials</small></div>
+            <div class="note">AI Foundation · Agentic AI in Treasury</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">01 / 6</div></div>
+  </section>
+  <!-- market 1: traditional vs AI-native, buy vs build -->
+  <section class="slide" id="m1" data-zoom style="--zo:74% 60%">
+    <div class="eyebrow">The market</div>
+    <h2>Two questions for any finance system: traditional or AI-native, buy or build.</h2>
+    <div class="mx">
+      <div class="mxc"></div>
+      <div class="mxh">Traditional</div>
+      <div class="mxh hot">AI-native</div>
+      <div class="mxr"><span>Buy</span></div>
+      <div class="mxq"><b>TMS and EPM suites</b><p>the vendor's best practice, configured for you</p></div>
+      <div class="mxq hot" data-go="3"><b>Vendor agents</b><p>the vendor's agents run it for you</p></div>
+      <div class="mxr"><span>Build</span></div>
+      <div class="mxq"><b>Excel and in-house developments</b><p>your logic, maintained by hand</p></div>
+      <div class="mxq hot" data-go="3"><b>Built with AI</b><p>you describe the logic, an agent writes it</p><a class="zoom" data-go="3">zoom into AI-native</a></div>
+    </div>
+    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">02 / 6</div></div>
+  </section>
+
+  <!-- market 2: under the word agentic -->
+  <section class="slide" id="m2" data-zoom style="--zo:74% 74%">
+    <div class="eyebrow">AI-native, one level down</div>
+    <h2>Under the word "agentic": who writes the logic, and where it lands.</h2>
+    <div class="mx ax">
+      <div class="mxc"></div>
+      <div class="mxh"><i>Beside</i> the systems</div>
+      <div class="mxh"><i>Inside</i> the system of record</div>
+      <div class="mxr"><span><i>Vendor</i> builds<small>Buy</small></span></div>
+      <div class="mxq"><b>Chat over exports</b><p>good answers, nothing written back</p></div>
+      <div class="mxq"><b>Embat · Bond</b><p>the vendor's agents run your treasury inside the vendor's platform</p></div>
+      <div class="mxr"><span><i>Customer</i> builds<small>Build</small></span></div>
+      <div class="mxq"><b>Concourse</b><p>your "finance engineer" assembles agents over ERP, warehouse and bank APIs</p></div>
+      <div class="mxq us" data-go="4"><b>K-φ Builder Pass</b><p>you describe the logic in Claude, Codex or Gemini; it is built on your data and written back into forecast, scenarios, cash worksheet</p><a class="zoom" data-go="4">zoom in</a></div>
+      <div class="mxx">Where the result lives →</div>
+    </div>
+    <p class="foot mxf">Positioning sketch from public materials, October 2026.</p>
+    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">03 / 6</div></div>
+  </section>
+
+  <!-- 2 overview: horizontal layers -->
+  <section class="slide" id="s2">
+    <div class="eyebrow">The paradigm</div>
+    <div class="para"><h2>Buy and Build.</h2><p>Buy the best practice off the shelf. Build what is yours. On the same data and the same engine.</p></div>
+    <div class="quad">
+      <div class="qlab ag"><i>1</i><b>Extract</b><span>AgentK <em class="rm">Roadmap</em></span></div>
+      <div class="qcell ag span" data-drawer="agentk">
+        <div class="agk"><small>Data extraction &amp; context management</small>AgentK</div>
+        <div><b>Data extraction</b><span>Reads the tables, fields and links of a finance system, from your own session.</span></div>
+        <div><b>Context management</b><span>One map per company, system after system, with the joins between systems validated by a person.</span></div>
+        <div class="reads"><em>Reads</em><span class="chip">ERP · general ledger</span><span class="chip">Banks</span><span class="chip">TMS</span><span class="chip">EPM</span><span class="chip">Spreadsheets</span></div>
+        <a class="zoom">open</a>
+      </div>
+
+      <div class="qcorner"></div>
+      <div class="qhead buy"><b>Buy</b><span>off the shelf, best practices</span></div>
+      <div class="qhead build"><b>Build</b><span>yours: a custom build, or Excel</span></div>
+
+      <div class="qlab"><i>2</i><b>Build &amp; deploy</b><span>Building blocks</span></div>
+      <div class="qcell buy g3">
+        <div class="tile" data-drawer="fpa"><b>FP&amp;A</b><span>Statements, consolidation, budget, scenarios, covenants and valuation, from the general ledger.</span><a class="zoom">open</a></div>
+        <div class="tile" data-drawer="cash"><b>Cash management</b><span>Bank feeds, receivables and payables, the Cash worksheet, a dated cash forecast.</span><a class="zoom">open</a></div>
+        <div class="tile" data-drawer="deals"><b>Deal capture<i class="rm">Roadmap</i></b><span>Debt and investments, intercompany loans included.</span><a class="zoom">open</a></div>
+      </div>
+      <div class="qcell build g2">
+        <div class="tile" data-drawer="custom"><b>Custom</b><span>BUILD: your own pages and logic with a Builder pass.</span><a class="zoom">open</a></div>
+        <div class="tile" data-drawer="excel"><b>Excel</b><span>With the plug-in: pivots from the data model, budget write-back.</span><a class="zoom">open</a></div>
+      </div>
+
+      <div class="qlab lrn"><i>3</i><b>Learn</b><span>Academy · free</span></div>
+      <div class="qcell buy g3 ac" data-drawer="academy">
+        <div class="acell"><b>Agentic FP&amp;A</b></div>
+        <div class="acell"><b>Agentic Treasury</b><i>preview</i><small>+ Agentic AI in Treasury · 3 CTP</small></div>
+        <div class="acell none"></div>
+      </div>
+      <div class="qcell build g2 ac" data-drawer="academy">
+        <div class="acell"><b>Builder</b><i>preview</i></div>
+        <div class="acell none"></div>
+      </div>
+      <div class="qfoot" data-drawer="academy"><span><b>AI Foundation</b> starts every path</span><span><b>Agentic Architect</b> is the complete path <i>preview</i></span><a class="zoom">open</a></div>
+    </div>
+    <div class="chrome"><div class="sections"><span>The market</span><span class="here">K-φ</span><span>Getting in</span></div><div class="count">04 / 6</div></div>
+  </section>
+  <!-- 10 getting in -->
+  <section class="slide" id="s10">
+    <div class="eyebrow">Getting in</div>
+    <h2>Start where you already work.</h2>
+    <div class="cards g3">
+      <div class="cd mk"><div class="st8">Live · claude.ai/directory/k-phi</div><h3>Claude directory</h3>
+        <p>Drop a general ledger in one chat: statements, KPIs, covenant status and a per-entity forecast come back, with the report link.</p>
+        <p>Behind your account, the K-φ connector lets Claude read the forecast, run a scenario and write it back, under your login.</p></div>
+      <div class="cd mk"><div class="st8">Live · QuickBooks App Store</div><h3>QuickBooks</h3>
+        <p>Sign in with Intuit and connect in one click. The ledger, invoices and bills flow in; statements, measured DSO and DPO and a dated cash forecast stand in minutes.</p>
+        <p>Xero connects the same way from inside K-φ.</p></div>
+      <div class="cd mk"><div class="st8 p">In certification · Microsoft AppSource</div><h3>Excel</h3>
+        <p>K-phi for Excel installs from the Office add-in store and signs in with your K-φ account.</p>
+        <p>No account yet: the 13-week template on <span class="nw">k-phi.com</span> opens a forecast on a private link.</p></div>
+    </div>
+    <div class="price">
+      <div class="big">One platform, one price<small>$999 per month · free trial on your own data</small></div>
+      <p>FP&amp;A, Cash and Build for the whole group, with unlimited entities and currencies and 10 seats. No modules, no tiers, no per-feature add-ons.</p>
+    </div>
+    <p class="foot">Intuit and QuickBooks are registered trademarks of Intuit Inc. Microsoft and Excel are trademarks of the Microsoft group of companies. Claude is a trademark of Anthropic, PBC. K-φ is an independent product of K-phi Entreprise Kft.</p>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">05 / 6</div></div>
+  </section>
+  <!-- 11 close -->
+  <section class="slide" id="s11">
+    <h2>Understand the systems.<br>Run the finance. Build the rest.</h2>
+    <div class="three">
+      <div><b>One layer</b><p>AgentK, for data extraction and context management.</p></div>
+      <div><b>Building blocks</b><p>Off the shelf where best practice exists: FP&amp;A, Cash management, Deal capture. A custom build or Excel for the rest.</p></div>
+      <div><b>One Academy</b><p>Free courses and credentials at <span class="nw">academy.k-phi.com</span>.</p></div>
+    </div>
+    <p class="cta">See it on your own numbers: <a href="https://k-phi.com" target="_blank" rel="noopener">k-phi.com</a>
+      <small>Go deeper: <a data-drawer="fpa" style="cursor:pointer">Start at the ledger</a> for FP&amp;A, <a href="https://k-phi-entreprise.github.io/K-phi-deck/build/" target="_blank" rel="noopener">Build on the system of record</a> for Custom.</small></p>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">06 / 6</div></div>
+  </section>
+
+  <!-- drawers -->
+  <div id="drawer" aria-hidden="true">
+    <button type="button" id="dclose" aria-label="Back to the overview">&larr; Overview</button>
+    <button type="button" id="dtheme" title="Toggle light/dark mode" aria-label="Toggle light or dark mode">☀</button>
+    <iframe id="dframe" title="Building block deck"></iframe>
+  <div class="dslide" id="s3">
+    <div class="eyebrow">The layer · data extraction &amp; context management <span class="tag rmt">roadmap</span></div>
+    <h2>AgentK: absorb a system's ins and outs, then let users chat with their data.</h2>
+    <div class="cards g2">
+      <div class="cd hi"><div class="k">Data extraction · System Map, a browser extension</div>
+        <ul>
+          <li>Reads the <b>tables, fields and links</b> of the finance system you are signed into, on the site you name.</li>
+          <li>Explores by itself in <b>automatic mode</b>, or follows you in manual mode.</li>
+          <li><b>Scope: financial systems</b> (ERP, EPM, TMS). Outside that scope, it warns you.</li>
+          <li>Each system gets a stated <b>level of understanding</b> (Good, Partial or Poor), with the steps that raise it.</li>
+        </ul></div>
+      <div class="cd"><div class="k">Context management</div>
+        <ul>
+          <li>What it finds is sorted into <b>one finance reference model</b>, common to ERP, EPM and TMS.</li>
+          <li>Maps are <b>saved per company</b> and patched run after run, system after system.</li>
+          <li>The <b>junctions between systems</b> are proposed, then validated by a person.</li>
+          <li><b>Where it goes:</b> your finance IT constellation, and a digital consultant that lets users chat with their data.</li>
+        </ul></div>
+    </div>
+  </div>
+  <!-- 5 cash -->
+  <div class="dslide" id="s5">
+    <div class="eyebrow">Building block 2 of 5</div>
+    <h2>Cash management: every account, every invoice, one dated position.</h2>
+    <div class="axis">
+      <div><i>Today</i><b>The bank</b><span>Balances and movements</span></div>
+      <div class="mid"><i>Weeks 2 to 13</i><b>The ledger runs off</b><span>Open receivables, payables and debt, dated by how each counterparty actually pays</span></div>
+      <div><i>The next three quarters</i><b>The plan carries it</b><span>The budget turned into dated cash by flow rules, replaced by actuals at each close</span></div>
+    </div>
+    <div class="cards g4">
+      <div class="cd"><h3>Banks</h3><p>Accounts in the US, Canada and Europe connected once through open banking. Balances and transactions arrive every day, classified on arrival, with transfers between your own accounts recognised.</p></div>
+      <div class="cd"><h3>Invoices</h3><p>Open receivables and payables from QuickBooks, Xero or your ERP, with ageing. Collections and payments are dated from how each partner pays, measured in your own ledger.</p></div>
+      <div class="cd hi"><h3>Cash worksheet</h3><p>Opening balance, bank movements, invoices falling due, then the forecast. By entity, account and currency, with the group view in its reporting currency.</p></div>
+      <div class="cd"><h3>Forecast</h3><p>Past the invoices, flow rules turn the P&amp;L into dated cash, per entity, business unit and trading partner. Saved rules replay the same way at every run.</p></div>
+    </div>
+    <div class="callout"><b>One axis for the treasurer and the controller.</b> The short end reads the bank and the invoices, the long end reads the plan, and FP&amp;A sits behind both.</div>
+  </div>
+  <!-- 6 deal capture -->
+  <div class="dslide" id="s6">
+    <div class="eyebrow">Building block 3 of 5 <span class="tag rmt">roadmap</span></div>
+    <h2>Deal capture: debt and investments, captured once, read everywhere.</h2>
+    <div class="chain">
+      <div class="st"><i>1</i><b>Deals</b><span>Borrowing and investing on one model, from the agreement</span></div>
+      <div class="st"><i>2</i><b>Flows</b><span>Interest, principal and fees, fixed or floating on a rate path</span></div>
+      <div class="st"><i>3</i><b>Position</b><span>Net debt, floating share, maturity ladder, reconciled to the GL</span></div>
+      <div class="st"><i>4</i><b>Policy</b><span>Investment policy and debt limits, with breaches flagged</span></div>
+      <div class="st wb"><i>5</i><b>Write-back</b><span>Flows into Cash, interest into FP&amp;A, balances to the balance sheet</span></div>
+      <div class="st"><i>6</i><b>Scenarios</b><span>Rate shock, refinance, prepay, place or repay</span></div>
+    </div>
+    <div class="cards g3">
+      <div class="cd"><div class="k">What you capture</div>
+        <ul><li><b>Debt:</b> term loans, revolvers, bonds.</li>
+        <li><b>Investments:</b> term deposits, money market funds, notice accounts, T-bills, commercial paper.</li>
+        <li><b>Intercompany loans:</b> one deal seen from both entities, so the two sides always agree.</li></ul></div>
+      <div class="cd hi"><div class="k">What comes back</div>
+        <ul><li>The cash forecast stops guessing the interest: <b>every flow is dated by its deal</b>.</li>
+        <li>The position is <b>derived, never typed</b>, and every screen reads the same calculation.</li>
+        <li>Same deal, same rate path, <b>same result</b>, with the version stored.</li></ul></div>
+      <div class="cd"><div class="k">Where it stops</div>
+        <ul><li>K-φ captures, projects and reports. <b>Execution stays with your bank or fund.</b></li>
+        <li>Standard for every client. Your unusual clause or lender report is a <b>Custom</b> build.</li>
+        <li><b>Next on the same deals:</b> swaps and caps, with a hedge policy.</li></ul></div>
+    </div>
+  </div>
+  <!-- 7 custom -->
+  <div class="dslide" id="s7">
+    <div class="headrow"><div><div class="eyebrow">Building block · Build</div>
+      <h2>Custom: the rule nobody sells, built with a Builder pass.</h2></div>
+      <a class="zoom" href="https://k-phi-entreprise.github.io/K-phi-deck/build/" target="_blank" rel="noopener" style="margin-right:120px">The Build deck</a></div>
+    <div class="vsplit">
+      <div class="vwrap"><video id="bpvideo" controls playsinline preload="metadata" poster="media/builder-pass.jpg" src="media/builder-pass.mp4" aria-label="Introducing the Builder Pass, video"></video></div>
+      <ol class="vsteps">
+        <li><em class="you">You</em><b>Paste the pass</b><span>Into Claude, Codex or Gemini CLI. Nothing to install, no repository to manage.</span></li>
+        <li><em class="you">You</em><b>Describe the logic</b><span>Your industry, your inputs, your rules, in plain language.</span></li>
+        <li><em class="ag">Agent</em><b>Builds the extension</b><span>Pages and logic on the data K-φ already holds.</span></li>
+        <li><em class="kp">Platform</em><b>Deploys it</b><span>Isolated on its own service, shown in the K-φ theme.</span></li>
+        <li><em class="kp">Platform</em><b>Writes back</b><span>Into Cash, with an admin's approval. Every action in the audit trail.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="dslide" id="s8">
+    <div class="eyebrow">Building block 5 of 5</div>
+    <h2>Excel, with the plug-in: the workbook stays, the copy-paste goes.</h2>
+    <div class="cards g3" style="grid-template-columns:1fr 1fr .8fr">
+      <div class="cd hi"><div class="k">K-phi for Excel · for clients</div><h3>Your K-φ numbers, live in the workbook</h3>
+        <ul><li><b>Pivots out of the data model:</b> actuals, budget and forecast pulled into Excel, formatted, by company.</li>
+        <li><b>Budget write-back:</b> edit the budget in Excel and send it back to K-φ, where it is versioned and approved.</li>
+        <li><b>Create a budget from Excel:</b> structure and values, free lines included, one sheet with a company selector or one sheet per company.</li></ul></div>
+      <div class="cd"><div class="k">Appify · for the workbook that runs a process <span class="tag">coming soon</span></div><h3>From a workbook to a governed app</h3>
+        <ul><li><b>Check:</b> the workbook is scanned for risks; inputs, logic and outputs are sorted.</li>
+        <li><b>Build:</b> a written spec first, then the app from that spec. One tab, one menu.</li>
+        <li><b>Govern:</b> formulas become setup rules; a change in Excel becomes a version.</li>
+        <li><b>Connect:</b> banks, the ledger and endpoints replace the manual inputs.</li></ul></div>
+      <div class="cd"><div class="k">Excel in · no account needed</div><h3>A 13-week forecast from one sheet</h3>
+        <p>Fill the template with the movements you know are coming, upload it, open the forecast in the Cash workspace on a private link.</p>
+        <p>Claim the sandbox from inside the app to keep it.</p></div>
+    </div>
+    <div class="callout"><b>Excel is where the unrealised part of every TMS and EPM still lives.</b> The plug-in gives that work the K-φ data model, its versions and its audit trail without asking anyone to leave the workbook.</div>
+  </div>
+  <div class="dslide" id="s12">
+    <div class="headrow"><div><div class="eyebrow">The Academy</div>
+      <h2>Academy: free courses, practice on a live company, a credential at the end.</h2></div>
+      <a class="zoom" href="https://academy.k-phi.com" target="_blank" rel="noopener" style="margin-right:120px">academy.k-phi.com</a></div>
+    <div class="cards g3">
+      <div class="cd hi"><div class="k">The foundation</div><h3>K-φ AI Foundation</h3>
+        <ul><li>Three courses: <b>Agentic finance, MCP, Data foundation</b>.</li>
+        <li>Every learner gets <b>a practice company</b> of their own; the steps are checked by the platform.</li>
+        <li>One <b>practical exam</b>, then a named credential, verifiable online and shareable on LinkedIn.</li></ul></div>
+      <div class="cd"><div class="k">For treasurers</div><h3>Agentic AI in Treasury</h3>
+        <ul><li>A course of its own, on a neutral practice dataset.</li>
+        <li>Worth <b>3 CTP credits</b>.</li>
+        <li>A named, registered and shareable certification.</li></ul></div>
+      <div class="cd"><div class="k">The paths</div><h3>By role</h3>
+        <ul><li><b>K-φ Agentic FP&amp;A</b></li>
+        <li><b>K-φ Agentic Treasury</b> <span class="tag">preview</span></li>
+        <li><b>K-φ Builder</b> <span class="tag">preview</span></li>
+        <li><b>K-φ Agentic Architect</b>, the complete path <span class="tag">preview</span></li>
+        <li>Each path starts with the AI Foundation.</li></ul></div>
+    </div>
+    <div class="callout"><b>Free, online, self-paced.</b> You sign in with a K-φ account, so a certificate is issued to a verified person.</div>
+  </div>
+  </div>
+
+  <div id="modeRipple"></div>
+  <div class="nav" id="nav"><div id="dots"></div><div class="sep"></div><button id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">☀</button></div>
+  <div id="bar"></div>
+</div></div>
+
+<script>
+
+
+/* ── deck navigation ── */
+(function(){
+  var slides=[].slice.call(document.querySelectorAll(".slide")),i=0,bar=document.getElementById("bar");
+  var dotsHost=document.getElementById("dots"),dots=[],transitioning=false;
+  slides.forEach(function(_,k){
+    var d=document.createElement("div");d.className="dot2";d.title="Slide "+(k+1);
+    d.addEventListener("click",function(e){e.stopPropagation();go(k)});
+    dotsHost.appendChild(d);dots.push(d);
+  });
+  function go(n){
+    if(n<0||n>=slides.length||n===i||transitioning)return;
+    transitioning=true;
+    var goingDown=n>i;
+    /* zoom: a slide marked data-zoom dives into its highlighted cell, and the next slide grows out of it */
+    var zoomed=goingDown&&n===i+1&&slides[i].hasAttribute("data-zoom");
+    if(zoomed){slides[i].classList.add("zooming");
+      slides[n].style.transition="none";slides[n].style.transform="scale(.45)";slides[n].style.opacity="0";slides[n].style.filter="blur(6px)";
+      slides[n].style.transformOrigin=getComputedStyle(slides[i]).getPropertyValue("--zo")||"50% 50%";
+      slides[n].offsetHeight;slides[n].style.transition="";}
+    slides[i].classList.remove("on");
+    if(goingDown){slides[i].classList.add("above")}
+    else{slides[i].style.transform="translateY(100%) scale(0.95)";slides[i].style.opacity="0"}
+    if(!goingDown){
+      slides[n].style.transition="none";
+      slides[n].style.transform="translateY(-30%) scale(0.9)";
+      slides[n].style.opacity="0";
+      slides[n].style.filter="blur(6px)";
+      slides[n].offsetHeight;
+      slides[n].style.transition="";
+    }
+    dots[i].classList.remove("active");
+    i=n;
+    slides[i].classList.add("on");
+    slides[i].style.transform="";slides[i].style.opacity="";slides[i].style.filter="";
+    dots[i].classList.add("active");
+    bar.style.width=((i+1)/slides.length*100)+"%";
+    location.hash=i+1;
+    var v=slides[i].querySelector(".bgvideo");
+    if(v){try{v.currentTime=0;v.play().catch(function(){})}catch(e){}}
+    if(slides[i].querySelector("#z-g")&&window._kphiResetVersion)window._kphiResetVersion();
+    setTimeout(function(){
+      slides.forEach(function(s){s.classList.remove("above");s.classList.remove("zooming");s.style.transformOrigin="";s.style.transform="";s.style.opacity="";s.style.filter=""});
+      transitioning=false;
+    },750);
+  }
+  /* theme toggle with ripple */
+  var tbtn=document.getElementById("themeToggle"),ripple=document.getElementById("modeRipple");
+  function toggleTheme(){
+    var goingLight=!document.body.classList.contains("light-mode");
+    var r=tbtn.getBoundingClientRect();
+    var cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var sz=Math.max(window.innerWidth,window.innerHeight)*2.2;
+    ripple.innerHTML="";
+    var dot=document.createElement("div");
+    dot.style.cssText="position:absolute;border-radius:50%;width:"+sz+"px;height:"+sz+"px;"
+      +"left:"+(cx-sz/2)+"px;top:"+(cy-sz/2)+"px;"
+      +"background:"+(goingLight?"#eef3fb":"#E6FF00")+";"
+      +"transform:scale(0);opacity:.18;"
+      +"animation:rippleOut .65s cubic-bezier(.22,1,.36,1) forwards;";
+    ripple.appendChild(dot);
+    setTimeout(function(){
+      document.body.classList.toggle("light-mode",goingLight);
+      tbtn.textContent=goingLight?"☾":"☀";
+      try{localStorage.setItem("kphi-deck-theme",goingLight?"light":"dark")}catch(e){}
+    },180);
+    setTimeout(function(){ripple.innerHTML=""},700);
+  }
+  tbtn.addEventListener("click",function(e){e.stopPropagation();toggleTheme()});
+  window._toggleTheme=toggleTheme;
+  try{if(localStorage.getItem("kphi-deck-theme")==="light"){
+    document.body.classList.add("light-mode");tbtn.textContent="☾";
+  }}catch(e){}
+  document.getElementById("nav").addEventListener("click",function(e){e.stopPropagation()});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(i+1)}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(i-1)}
+    if(e.key==="Home")go(0); if(e.key==="End")go(slides.length-1);
+  });
+  document.getElementById("viewport").addEventListener("click",function(e){
+    if(e.target.closest("a"))return;
+    go(e.clientX<window.innerWidth*0.28?i-1:i+1);
+  });
+  var stage=document.getElementById("stage");
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,window.innerHeight/720);
+    stage.style.transform="translate(-50%,-50%) scale("+s+")";
+  }
+  window.addEventListener("resize",fit);fit();
+  var start=parseInt((location.hash||"").replace("#","").replace(/[^0-9]/g,""),10);
+  if(isNaN(start)||start<1)start=1;
+  if(start-1===i){var v0=slides[i].querySelector(".bgvideo");if(v0){v0.play().catch(function(){})}}
+  else go(start-1);
+
+  window._deckGo=go;
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t){e.preventDefault();e.stopPropagation();go(parseInt(t.getAttribute("data-go"),10)-1)}},true);
+  /* fullscreen */
+  document.addEventListener("keydown",function(e){
+    if(e.key==="f"||e.key==="F"||e.key==="F11"){
+      e.preventDefault();
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});
+      else document.exitFullscreen();
+    }
+  });
+  document.getElementById("viewport").addEventListener("dblclick",function(e){
+    if(e.target.closest(".nav")||e.target.closest("a"))return;
+    if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});
+    else document.exitFullscreen();
+  });
+
+  /* scroll wheel navigation */
+  var wheelAcc=0,wheelTimer;
+  document.addEventListener("wheel",function(e){
+    if(transitioning)return;
+    e.preventDefault();
+    wheelAcc+=e.deltaY;
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(function(){wheelAcc=0},200);
+    if(Math.abs(wheelAcc)>60){
+      go(wheelAcc>0?i+1:i-1);
+      wheelAcc=0;
+    }
+  },{passive:false});
+
+  /* touch swipe navigation */
+  var touchY=null;
+  document.addEventListener("touchstart",function(e){
+    if(e.target.closest(".nav"))return;
+    touchY=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(touchY===null||transitioning)return;
+    var dy=touchY-e.changedTouches[0].clientY;
+    touchY=null;
+    if(Math.abs(dy)>50)go(dy>0?i+1:i-1);
+  },{passive:true});
+})();
+
+/* ── drawers: each building block opens its own deck or slide over the overview ── */
+(function(){
+  var dr=document.getElementById("drawer"),fr=document.getElementById("dframe"),openKey=null;
+  var MAP={fpa:{src:"../index.html"},cash:{el:"s5"},deals:{el:"s6"},custom:{el:"s7"},excel:{el:"s8"},agentk:{el:"s3"},academy:{el:"s12"}};
+  var au=document.querySelector("#stage > .aurora");if(au){dr.insertBefore(au.cloneNode(true),dr.firstChild)}
+  function panes(){return [].slice.call(dr.querySelectorAll(".dslide"))}
+  function openD(k){
+    var m=MAP[k];if(!m)return;
+    panes().forEach(function(p){p.classList.remove("on")});
+    if(m.src){fr.style.display="block";if(fr.getAttribute("src")!==m.src)fr.setAttribute("src",m.src);try{fr.focus()}catch(e){}}
+    else{fr.style.display="none";var p=document.getElementById(m.el);p.offsetHeight;p.classList.add("on")}
+    dr.classList.add("open");dr.setAttribute("aria-hidden","false");openKey=k;
+  }
+  function closeD(){[].forEach.call(dr.querySelectorAll("video"),function(v){try{v.pause()}catch(e){}});dr.classList.remove("open");dr.setAttribute("aria-hidden","true");openKey=null;try{window.focus()}catch(e){}}
+  window._drawer={open:openD,close:closeD};
+  document.addEventListener("click",function(e){
+    var t=e.target.closest("[data-drawer]");
+    if(t){e.preventDefault();e.stopPropagation();openD(t.getAttribute("data-drawer"))}
+  },true);
+  document.getElementById("dclose").addEventListener("click",function(e){e.stopPropagation();closeD()});
+  var dth=document.getElementById("dtheme");
+  dth.addEventListener("click",function(e){e.stopPropagation();window._toggleTheme()});
+  function isLight(){return document.body.classList.contains("light-mode")}
+  function post(m){try{fr.contentWindow.postMessage(m,"*")}catch(e){}}
+  function pushTheme(){dth.textContent=isLight()?"\u263E":"\u2600";post({kphiTheme:isLight()?"light":"dark"})}
+  new MutationObserver(pushTheme).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  pushTheme();
+  window.addEventListener("message",function(e){
+    if(e.source!==fr.contentWindow)return;var m=e.data||{};
+    if(m.kphiReady)pushTheme();
+    if(m.kphiClose)closeD();
+    if(m.kphiOpen)openD(m.kphiOpen);
+    if(m.kphiTheme){var l=m.kphiTheme==="light";
+      if(l!==isLight()){document.body.classList.toggle("light-mode",l);
+        var t=document.getElementById("themeToggle");if(t)t.textContent=l?"\u263E":"\u2600";
+        try{localStorage.setItem("kphi-deck-theme",l?"light":"dark")}catch(x){}}}
+  });
+  dr.addEventListener("click",function(e){e.stopPropagation()});
+  dr.addEventListener("dblclick",function(e){e.stopPropagation()});
+  window.addEventListener("keydown",function(e){
+    if(!openKey)return;
+    if(e.key==="Escape"){closeD()}
+    else if(MAP[openKey].src){post({kphiKey:e.key});e.preventDefault()}
+    e.stopImmediatePropagation();
+  },true);
+  ["wheel","touchstart","touchend"].forEach(function(n){
+    window.addEventListener(n,function(e){if(openKey)e.stopImmediatePropagation()},{capture:true,passive:true});
+  });
+  fr.addEventListener("load",pushTheme);
+})();
+</script>
+</body>
+</html>
