@@ -667,6 +667,111 @@ body.light-mode .vsteps em.you{color:var(--acc)}
 .vsteps b{font-family:var(--serif);font-weight:700;font-size:17px;display:block;margin-bottom:3px}
 .vsteps span{font-size:13px;color:var(--dim);line-height:1.5}
 #s7 h2{font-size:31px}
+
+/* ── timeline ── */
+.tl{flex:1;min-height:0;margin-top:34px;display:grid;grid-template-columns:.8fr 1fr 1.1fr 1.25fr 1.05fr 1.1fr;gap:0 18px;position:relative;align-content:start}
+.tline{position:absolute;left:0;right:0;top:35px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--teal) 0%,var(--gold) 78%,transparent 78%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+.tline i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--bg)}
+.tcol{position:relative;padding-top:0}
+.tdate{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500;height:22px}
+.tnode{width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--teal);margin:7px 0 18px;position:relative;z-index:1}
+.tcol b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2;margin-bottom:10px}
+.tcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tcol li{font-size:13px;color:var(--dim);line-height:1.5;padding-left:13px;position:relative}
+.tcol li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.tcol.now .tdate{color:var(--gold)}
+.tcol.now .tnode{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(var(--arb),.18)}
+.tcol.now li::before{background:var(--gold)}
+.tcol.next .tnode{border-color:var(--gray);border-style:dashed}
+.tcol.next b,.tcol.next li{color:var(--gray)}
+.tcol.next li::before{background:var(--gray)}
+body.light-mode .tcol.now .tdate{color:var(--acc)}
+body.light-mode .tcol.now .tnode{border-color:var(--acc);background:var(--acc)}
+body.light-mode .tcol.now li::before{background:var(--acc)}
+body.light-mode .tline{background:linear-gradient(90deg,#1a8a5a 0%,#534ab7 78%,transparent 78%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+#tl .tcol{opacity:0}
+.slide.on .tcol{animation:fadein .5s ease both}
+.slide.on .tcol:nth-of-type(2){animation-delay:.1s}.slide.on .tcol:nth-of-type(3){animation-delay:.3s}.slide.on .tcol:nth-of-type(4){animation-delay:.5s}
+.slide.on .tcol:nth-of-type(5){animation-delay:.7s}.slide.on .tcol:nth-of-type(6){animation-delay:.9s}.slide.on .tcol:nth-of-type(7){animation-delay:1.2s}
+.slide.on .tline{animation:growx 1.3s cubic-bezier(.4,0,.2,1) both;transform-origin:left}
+@media (prefers-reduced-motion:reduce){#tl .tcol{opacity:1}}
+@media print{#tl .tcol{opacity:1!important;animation:none!important}}
+.tl{flex:0 1 auto;margin-top:auto;margin-bottom:auto}
+#tl h2{margin-bottom:0}
+.tcol b{font-size:21px;margin-bottom:12px}
+.tcol li{font-size:14.5px;line-height:1.5}
+.tcol ul{gap:11px}
+.tdate{font-size:12.5px}
+
+.tl{grid-template-columns:.85fr 1fr 1.05fr 1.05fr 1.2fr .95fr 1.05fr;gap:0 16px}
+.tcol b{font-size:19px}
+.tcol li{font-size:13.5px}
+.tdate{font-size:11.5px;letter-spacing:.1em;white-space:nowrap}
+.tline{background:linear-gradient(90deg,var(--teal) 0%,var(--gold) 80%,transparent 80%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+body.light-mode .tline{background:linear-gradient(90deg,#1a8a5a 0%,#534ab7 80%,transparent 80%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+.slide.on .tcol:nth-of-type(8){animation-delay:1.4s}
+
+/* timeline with cumulative eras above the dated line */
+#tl{--tc:.8fr 1fr 1.05fr 1.3fr 1fr 1.25fr}
+#tl h2{font-size:32px}
+.tl{grid-template-columns:var(--tc);gap:0 16px;flex:0 0 auto;margin-top:14px;margin-bottom:0}
+.eras{display:grid;grid-template-columns:var(--tc);gap:5px 16px;margin-top:auto;padding-top:14px}
+.era{height:40px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:5px 0 0 5px;min-width:0;border:1px solid;border-right:0}
+.era b{font-family:var(--serif);font-weight:700;font-size:16px;white-space:nowrap}
+.era span{font-size:11.5px;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era.e1{grid-column:1 / -1;border-color:rgba(154,164,180,.5);background:linear-gradient(90deg,rgba(154,164,180,.22),rgba(154,164,180,.06))}
+.era.e2{grid-column:2 / -1;border-color:rgba(45,212,191,.55);background:linear-gradient(90deg,rgba(45,212,191,.22),rgba(45,212,191,.05))}
+.era.e3{grid-column:3 / -1;border-color:rgba(var(--arb),.55);background:linear-gradient(90deg,rgba(var(--arb),.20),rgba(var(--arb),.04))}
+.era.e4{grid-column:6 / -1;border:1px dashed var(--gray);border-right:0;background:linear-gradient(90deg,rgba(var(--arb),.10),rgba(45,212,191,.08));flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+.era.e2 b{color:var(--teal)} .era.e3 b{color:var(--gold)}
+body.light-mode .era.e3 b{color:var(--acc)}
+body.light-mode .era.e2{border-color:rgba(26,138,90,.5);background:linear-gradient(90deg,rgba(26,138,90,.16),rgba(26,138,90,.04))}
+.tdate{height:20px}
+.tnode{margin:6px 0 14px}
+.tline{top:32px}
+.tcol b{font-size:18px;margin-bottom:9px}
+.tcol li{font-size:13px}
+.tcol ul{gap:8px}
+#tl .tl{margin-bottom:auto}
+#tl .era{opacity:0}
+.slide.on .era{animation:sweep .8s cubic-bezier(.2,.75,.2,1) both}
+.slide.on .era.e1{animation-delay:.2s}.slide.on .era.e2{animation-delay:.7s}.slide.on .era.e3{animation-delay:1.2s}.slide.on .era.e4{animation-delay:1.8s}
+@media (prefers-reduced-motion:reduce){#tl .era{opacity:1}}
+@media print{#tl .era{opacity:1!important;animation:none!important}}
+
+#tl{--tc:.8fr 1fr 1.05fr 1.5fr 1.3fr}
+.era.e4{grid-column:5 / -1}
+.tline,body.light-mode .tline{background:linear-gradient(90deg,var(--teal) 0%,var(--gold) 74%,transparent 74%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+body.light-mode .tline{background:linear-gradient(90deg,#1a8a5a 0%,#534ab7 74%,transparent 74%),repeating-linear-gradient(90deg,var(--gray) 0 6px,transparent 6px 12px)}
+.tcol li{font-size:13.5px}
+
+#tl{--tc:.95fr .95fr 1fr 1.45fr 1.25fr}
+
+#tl{--tc:.8fr 1fr 1.05fr 1.5fr 1.3fr}
+
+.tcol li strong{font-weight:700;color:var(--white)}
+
+/* ── when to bring up K-phi ── */
+#wh h2{font-size:34px}
+.when{margin-top:20px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.whead,.wrow{display:grid;grid-template-columns:1.15fr 40px 1fr 64px;align-items:center;gap:0 14px}
+.whead{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);padding:0 16px 2px}
+.wrow{border:1px solid var(--line);background:var(--card);padding:0 16px;flex:1;margin-top:6px;border-left:3px solid var(--c)}
+.wrow.buy{--c:var(--teal)} .wrow.build{--c:var(--gold)}
+body.light-mode .wrow.build{--c:var(--acc)}
+.wrow q{font-family:var(--serif);font-size:16.5px;line-height:1.3;quotes:"\201C" "\201D"}
+.wrow i{height:1px;background:repeating-linear-gradient(90deg,var(--gray) 0 4px,transparent 4px 8px);position:relative}
+.wrow i::after{content:"";position:absolute;right:0;top:-3px;border:solid var(--gray);border-width:0 1px 1px 0;padding:3px;transform:rotate(-45deg)}
+.wrow span{font-size:14px;color:var(--dim);line-height:1.4}
+.wrow em{font-style:normal;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--c);text-align:right}
+.wfoot{margin-top:12px;font-size:13.5px;color:var(--gray)}
+#wh .wrow{opacity:0}
+.slide.on .wrow{animation:fadein .4s ease both}
+.slide.on .wrow:nth-child(2){animation-delay:.1s}.slide.on .wrow:nth-child(3){animation-delay:.2s}.slide.on .wrow:nth-child(4){animation-delay:.3s}
+.slide.on .wrow:nth-child(5){animation-delay:.4s}.slide.on .wrow:nth-child(6){animation-delay:.5s}.slide.on .wrow:nth-child(7){animation-delay:.6s}.slide.on .wrow:nth-child(8){animation-delay:.7s}
+@media (prefers-reduced-motion:reduce){#wh .wrow{opacity:1}}
+@media print{#wh .wrow{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -699,7 +804,31 @@ body.light-mode .vsteps em.you{color:var(--acc)}
         </div>
       </div>
     </div>
-    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">01 / 6</div></div>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">01 / 8</div></div>
+  </section>
+
+  <section class="slide" id="tl">
+    <div class="eyebrow">Timeline</div>
+    <div class="eras">
+      <div class="era e4"><b>Finance layer</b><span>extension and build, reunited</span></div>
+      <div class="era e3"><b>Build</b><span>clients add their own logic on the platform</span></div>
+      <div class="era e2"><b>Platform</b><span>broadened into a platform of its own: FP&amp;A, then Cash</span></div>
+      <div class="era e1"><b>Extension</b><span>an extension of a TMS, and the foundation: multi-tenant engine, permissions, audit trail, MFA, API and MCP</span></div>
+    </div>
+    <div class="tl">
+      <div class="tline"><i></i></div>
+      <div class="tcol"><div class="tdate">Feb 2026</div><div class="tnode"></div>
+        <b>Start</b><ul><li>First commit of the <span class="nw">K-φ</span> engine, 15 February.</li></ul></div>
+      <div class="tcol"><div class="tdate">July 2026</div><div class="tnode"></div>
+        <b>FP&amp;A</b><ul><li>FP&amp;A to cash, from the general ledger.</li><li>First <strong>demos</strong> to clients.</li><li>Intuit technical review passed.</li></ul></div>
+      <div class="tcol"><div class="tdate">Oct 2026</div><div class="tnode"></div>
+        <b>Cash and Build</b><ul><li>Cash management added.</li><li>Integration with Airwallex.</li><li>Builder Pass launched.</li></ul></div>
+      <div class="tcol now"><div class="tdate">Nov-Dec 2026</div><div class="tnode"></div>
+        <b>Integrations</b><ul><li>Listed in the <strong>Claude</strong> directory.</li><li>Live on the QuickBooks <strong>App Store</strong>.</li><li>Xero and Sage integrations.</li><li>Intuit security review passed.</li><li>Excel <strong>add-in</strong> submitted to AppSource.</li><li><strong>Academy</strong> opened, with a 3-credit CTP course.</li></ul></div>
+      <div class="tcol next"><div class="tdate">Next</div><div class="tnode"></div>
+        <b>Roadmap</b><ul><li>AgentK: map the IT architecture and make it interactive.</li><li>Fill the gaps, unify, create a finance layer.</li><li>Deal capture.</li><li>Appify for Excel.</li><li>More integrations.</li></ul></div>
+    </div>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">02 / 8</div></div>
   </section>
   <!-- market 1: traditional vs AI-native, buy vs build -->
   <section class="slide" id="m1" data-zoom style="--zo:74% 60%">
@@ -711,12 +840,12 @@ body.light-mode .vsteps em.you{color:var(--acc)}
       <div class="mxh hot">AI-native</div>
       <div class="mxr"><span>Buy</span></div>
       <div class="mxq"><b>TMS and EPM suites</b><p>the vendor's best practice, configured for you</p></div>
-      <div class="mxq hot" data-go="3"><b>Vendor agents</b><p>the vendor's agents run it for you</p></div>
+      <div class="mxq hot" data-go="4"><b>Vendor agents</b><p>the vendor's agents run it for you</p></div>
       <div class="mxr"><span>Build</span></div>
       <div class="mxq"><b>Excel and in-house developments</b><p>your logic, maintained by hand</p></div>
-      <div class="mxq hot" data-go="3"><b>Built with AI</b><p>you describe the logic, an agent writes it</p><a class="zoom" data-go="3">zoom into AI-native</a></div>
+      <div class="mxq hot" data-go="4"><b>Built with AI</b><p>you describe the logic, an agent writes it</p><a class="zoom" data-go="4">zoom into AI-native</a></div>
     </div>
-    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">02 / 6</div></div>
+    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">03 / 8</div></div>
   </section>
 
   <!-- market 2: under the word agentic -->
@@ -732,11 +861,11 @@ body.light-mode .vsteps em.you{color:var(--acc)}
       <div class="mxq"><b>Embat · Bond</b><p>the vendor's agents run your treasury inside the vendor's platform</p></div>
       <div class="mxr"><span><i>Customer</i> builds<small>Build</small></span></div>
       <div class="mxq"><b>Concourse</b><p>your "finance engineer" assembles agents over ERP, warehouse and bank APIs</p></div>
-      <div class="mxq us" data-go="4"><b>K-φ Builder Pass</b><p>you describe the logic in Claude, Codex or Gemini; it is built on your data and written back into forecast, scenarios, cash worksheet</p><a class="zoom" data-go="4">zoom in</a></div>
+      <div class="mxq us" data-go="5"><b>K-φ Builder Pass</b><p>you describe the logic in Claude, Codex or Gemini; it is built on your data and written back into forecast, scenarios, cash worksheet</p><a class="zoom" data-go="5">zoom in</a></div>
       <div class="mxx">Where the result lives →</div>
     </div>
     <p class="foot mxf">Positioning sketch from public materials, October 2026.</p>
-    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">03 / 6</div></div>
+    <div class="chrome"><div class="sections"><span class="here">The market</span><span>K-φ</span><span>Getting in</span></div><div class="count">04 / 8</div></div>
   </section>
 
   <!-- 2 overview: horizontal layers -->
@@ -780,8 +909,30 @@ body.light-mode .vsteps em.you{color:var(--acc)}
       </div>
       <div class="qfoot" data-drawer="academy"><span><b>AI Foundation</b> starts every path</span><span><b>Agentic Architect</b> is the complete path <i>preview</i></span><a class="zoom">open</a></div>
     </div>
-    <div class="chrome"><div class="sections"><span>The market</span><span class="here">K-φ</span><span>Getting in</span></div><div class="count">04 / 6</div></div>
+    <div class="chrome"><div class="sections"><span>The market</span><span class="here">K-φ</span><span>Getting in</span></div><div class="count">05 / 8</div></div>
   </section>
+
+  <!-- timeline -->
+
+
+
+  <!-- when to bring up K-phi -->
+  <section class="slide" id="wh">
+    <div class="eyebrow">In a client conversation</div>
+    <h2>When is a good time to bring up <span class="nw">K-φ</span>?</h2>
+    <div class="when">
+      <div class="whead"><span>When the client says</span><span></span><span>Bring up</span><span></span></div>
+      <div class="wrow buy"><q>We do not want to buy an FP&amp;A tool and a TMS.</q><i></i><span>FP&amp;A and Cash management on one platform, one price.</span><em>Buy</em></div>
+      <div class="wrow buy"><q>Our forecast stops at the bank balance, and the budget is annual.</q><i></i><span>FP&amp;A to cash: weeks 2 to 13 from the ledger, then the plan.</span><em>Buy</em></div>
+      <div class="wrow buy"><q>We are too small for a TMS project.</q><i></i><span>Cash management off the shelf: banks, invoices, Cash worksheet.</span><em>Buy</em></div>
+      <div class="wrow build"><q>Half of our process still runs in Excel.</q><i></i><span>The Excel add-in today, Appify next.</span><em>Build</em></div>
+      <div class="wrow build"><q>Our TMS does not do this, and the vendor will not build it.</q><i></i><span>Custom, with a Builder Pass, beside the TMS.</span><em>Build</em></div>
+      <div class="wrow build"><q>We have an AI or finance transformation budget and no use case.</q><i></i><span>A Builder Pass case on their own numbers.</span><em>Build</em></div>
+    </div>
+    <p class="wfoot">K-φ can replace a TMS, or sit beside one.</p>
+    <div class="chrome"><div class="sections"><span>The market</span><span class="here">K-φ</span><span>Getting in</span></div><div class="count">06 / 8</div></div>
+  </section>
+
   <!-- 10 getting in -->
   <section class="slide" id="s10">
     <div class="eyebrow">Getting in</div>
@@ -802,7 +953,7 @@ body.light-mode .vsteps em.you{color:var(--acc)}
       <p>FP&amp;A, Cash and Build for the whole group, with unlimited entities and currencies and 10 seats. No modules, no tiers, no per-feature add-ons.</p>
     </div>
     <p class="foot">Intuit and QuickBooks are registered trademarks of Intuit Inc. Microsoft and Excel are trademarks of the Microsoft group of companies. Claude is a trademark of Anthropic, PBC. K-φ is an independent product of K-phi Entreprise Kft.</p>
-    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">05 / 6</div></div>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">07 / 8</div></div>
   </section>
   <!-- 11 close -->
   <section class="slide" id="s11">
@@ -814,7 +965,7 @@ body.light-mode .vsteps em.you{color:var(--acc)}
     </div>
     <p class="cta">See it on your own numbers: <a href="https://k-phi.com" target="_blank" rel="noopener">k-phi.com</a>
       <small>Go deeper: <a data-drawer="fpa" style="cursor:pointer">Start at the ledger</a> for FP&amp;A, <a href="https://k-phi-entreprise.github.io/K-phi-deck/build/" target="_blank" rel="noopener">Build on the system of record</a> for Custom.</small></p>
-    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">06 / 6</div></div>
+    <div class="chrome"><div class="sections"><span>The market</span><span>K-φ</span><span class="here">Getting in</span></div><div class="count">08 / 8</div></div>
   </section>
 
   <!-- drawers -->
