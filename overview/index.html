@@ -772,6 +772,13 @@ body.light-mode .wrow.build{--c:var(--acc)}
 .slide.on .wrow:nth-child(5){animation-delay:.4s}.slide.on .wrow:nth-child(6){animation-delay:.5s}.slide.on .wrow:nth-child(7){animation-delay:.6s}.slide.on .wrow:nth-child(8){animation-delay:.7s}
 @media (prefers-reduced-motion:reduce){#wh .wrow{opacity:1}}
 @media print{#wh .wrow{opacity:1!important;animation:none!important}}
+
+/* memory: slides that are not on screen keep no layer (iOS WebKit killed the tab) */
+.slide{visibility:hidden;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s cubic-bezier(.4,0,.2,1),filter .7s,background-color .45s,visibility 0s linear .8s}
+.slide.on{visibility:visible;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s cubic-bezier(.4,0,.2,1),filter .7s,background-color .45s,visibility 0s}
+.slide.zooming{transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .6s ease .12s,filter .75s,visibility 0s linear .8s}
+.slide.zooming.on{transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .6s ease .12s,filter .75s,visibility 0s}
+@media print{.slide{visibility:visible!important}}
 </style>
 </head>
 <body>
@@ -1043,7 +1050,7 @@ body.light-mode .wrow.build{--c:var(--acc)}
       <h2>Custom: the rule nobody sells, built with a Builder pass.</h2></div>
       <a class="zoom" href="https://k-phi-entreprise.github.io/K-phi-deck/build/" target="_blank" rel="noopener" style="margin-right:120px">The Build deck</a></div>
     <div class="vsplit">
-      <div class="vwrap"><video id="bpvideo" controls playsinline preload="metadata" poster="media/builder-pass.jpg" src="media/builder-pass.mp4" aria-label="Introducing the Builder Pass, video"></video></div>
+      <div class="vwrap"><video id="bpvideo" controls playsinline preload="none" poster="media/builder-pass.jpg" src="media/builder-pass.mp4" aria-label="Introducing the Builder Pass, video"></video></div>
       <ol class="vsteps">
         <li><em class="you">You</em><b>Paste the pass</b><span>Into Claude, Codex or Gemini CLI. Nothing to install, no repository to manage.</span></li>
         <li><em class="you">You</em><b>Describe the logic</b><span>Your industry, your inputs, your rules, in plain language.</span></li>
