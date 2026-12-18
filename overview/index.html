@@ -828,6 +828,22 @@ body.light-mode .mk2>div{border-left-color:var(--acc)}
 .xl{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--gray);cursor:pointer}
 .xl:hover{text-decoration-color:currentColor}
 .xl::after{content:" \2197";font-size:.8em;color:var(--gray)}
+/* paradigm drawer: from consulting to licences */
+.plink{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(var(--arb),.55)}
+.plink:hover{text-decoration-color:rgba(var(--arb),1)}
+.pwhy{cursor:pointer;font-family:var(--sans);font-size:.32em;letter-spacing:.12em;color:var(--gold);vertical-align:super;margin-left:6px;text-decoration:none}
+body.light-mode .pwhy,body.light-mode .front .mid span{color:var(--acc)}
+.front{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;margin-top:26px}
+.front .end{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:12px 16px}
+.front .end.r{text-align:right}
+.front .end i{font-style:normal;display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.front .end span{font-size:13px;color:var(--gray)}
+.front .mid{text-align:center;padding:0 14px}
+.front .mid b{display:block;height:0;border-top:1.5px dashed rgba(var(--arb),.8)}
+.front .mid span{display:block;margin-top:8px;font-size:12.5px;color:var(--gold)}
+#s13 .sub2{font-size:16px;color:var(--dim);margin-top:10px;max-width:70ch}
+#s13 .concrete{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid rgba(var(--arb),.45);border-radius:8px;padding:14px 20px}
+#s13 .concrete b{font-family:var(--serif);font-weight:700;font-size:20px}
 </style>
 </head>
 <body>
@@ -926,8 +942,8 @@ body.light-mode .mk2>div{border-left-color:var(--acc)}
 
   <!-- 2 overview: horizontal layers -->
   <section class="slide" id="s2">
-    <div class="eyebrow">The paradigm</div>
-    <div class="para"><h2>Buy and Build.</h2><p>Buy the best practice off the shelf. Build what is yours. On the same data and the same engine.</p></div>
+    <div class="eyebrow">Our offering</div>
+    <div class="para"><h2 data-drawer="paradigm" title="The paradigm"><span class="plink">Buy and Build.</span><sup class="pwhy">Why</sup></h2><p>Buy the best practice off the shelf. Build what is yours. On the same data and the same engine.</p></div>
     <div class="quad">
       <div class="qlab ag"><i>1</i><b>Extract</b><span>AgentK <em class="rm">Roadmap</em></span></div>
       <div class="qcell ag span" data-drawer="agentk">
@@ -1162,6 +1178,22 @@ body.light-mode .mk2>div{border-left-color:var(--acc)}
     </div>
     <div class="callout"><b>Excel is where the unrealised part of every TMS and EPM still lives.</b> The plug-in gives that work the K-φ data model, its versions and its audit trail without asking anyone to leave the workbook.</div>
   </div>
+  <div class="dslide" id="s13">
+    <div class="eyebrow">The paradigm</div>
+    <h2>Your expertise, now a product and a new revenue stream.</h2>
+    <p class="sub2">A trend across consulting, because clients now expect tools from their firm, not only advice.</p>
+    <div class="front">
+      <div class="end"><i>Consulting firm</i><span>Sells time and expertise</span></div>
+      <div class="mid"><b></b><span>The frontier is blurring</span></div>
+      <div class="end r"><i>Software company</i><span>Sells licences</span></div>
+    </div>
+    <div class="cards g3">
+      <div class="cd"><div class="n">1</div><h3>Building is no longer the barrier</h3><p>What took a vendor years now takes a firm weeks. The know-how is the scarce part, and you have it.</p></div>
+      <div class="cd"><div class="n">2</div><h3>Built with one client, licensed to the next</h3><p>Your engagements leave a product behind. You sell it again, as recurring revenue, under your brand.</p></div>
+      <div class="cd hi"><div class="n">3</div><h3>You need a technology partner</h3><p>The engine, hosting, security and compliance are not your job. A partner runs them, so you sell without becoming a vendor.</p></div>
+    </div>
+    <div class="concrete"><b>You hear AI everywhere. Here is something concrete.</b><span class="zoom" data-close-drawer>Our offering</span></div>
+  </div>
   <div class="dslide" id="s12">
     <div class="headrow"><div><div class="eyebrow">The Academy</div>
       <h2>Academy: free courses, practice on a live company, a credential at the end.</h2></div>
@@ -1334,7 +1366,7 @@ body.light-mode .mk2>div{border-left-color:var(--acc)}
 /* ── drawers: each building block opens its own deck or slide over the overview ── */
 (function(){
   var dr=document.getElementById("drawer"),fr=document.getElementById("dframe"),openKey=null;
-  var MAP={fpa:{src:"../index.html"},cash:{el:"s5"},deals:{el:"s6"},custom:{el:"s7"},excel:{el:"s8"},agentk:{el:"s3"},academy:{el:"s12"}};
+  var MAP={fpa:{src:"../index.html"},cash:{el:"s5"},deals:{el:"s6"},custom:{el:"s7"},excel:{el:"s8"},agentk:{el:"s3"},academy:{el:"s12"},paradigm:{el:"s13"}};
   var au=document.querySelector("#stage > .aurora");if(au){dr.insertBefore(au.cloneNode(true),dr.firstChild)}
   function panes(){return [].slice.call(dr.querySelectorAll(".dslide"))}
   function openD(k){
@@ -1350,6 +1382,7 @@ body.light-mode .mk2>div{border-left-color:var(--acc)}
     var t=e.target.closest("[data-drawer]");
     if(t){e.preventDefault();e.stopPropagation();openD(t.getAttribute("data-drawer"))}
   },true);
+  dr.addEventListener("click",function(e){if(e.target.closest("[data-close-drawer]")){e.stopPropagation();closeD()}});
   document.getElementById("dclose").addEventListener("click",function(e){e.stopPropagation();closeD()});
   var dth=document.getElementById("dtheme");
   dth.addEventListener("click",function(e){e.stopPropagation();window._toggleTheme()});
